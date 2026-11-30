@@ -89,9 +89,54 @@
       const kicker = mine ? `${mine.emoji} picked for your ${mine.name.toLowerCase()} era` : H.kicker;
       $("[data-kicker]").textContent = kicker || "";
       $("[data-kicker]").hidden = !kicker;
-      $("[data-title]").textContent = H.title || S.tagline;
-      $("[data-intro]").textContent = H.intro || "";
+      $("[data-hello]").textContent = H.hello || "";
+      $("[data-tagline]").textContent = H.tagline || "";
+      const run = `<span>${esc(H.ribbon || "")} ✦ </span>`.repeat(10);
+      $$("[data-ribbon]").forEach((r) => { r.innerHTML = `<div class="bn-ribbon__run">${run}${run}</div>`; });
 
+
+      /* ---------- 1b. cross-stitch banner ---------- */
+      {
+        const ST = H.stitch, box = $("[data-stitch]");
+        if (!ST || !ST.words) box.remove();
+        else {
+          // 5×7 stitch letters (1 = a cross stitch)
+          const G = {
+            A: "01110 10001 10001 11111 10001 10001 10001", B: "11110 10001 10001 11110 10001 10001 11110", C: "01111 10000 10000 10000 10000 10000 01111",
+            D: "11110 10001 10001 10001 10001 10001 11110", E: "11111 10000 10000 11110 10000 10000 11111", F: "11111 10000 10000 11110 10000 10000 10000",
+            G: "01110 10001 10000 10111 10001 10001 01111", H: "10001 10001 10001 11111 10001 10001 10001", I: "11111 00100 00100 00100 00100 00100 11111",
+            J: "00111 00010 00010 00010 00010 10010 01100", K: "10001 10010 10100 11000 10100 10010 10001", L: "10000 10000 10000 10000 10000 10000 11111",
+            M: "10001 11011 10101 10101 10001 10001 10001", N: "10001 11001 10101 10011 10001 10001 10001", O: "01110 10001 10001 10001 10001 10001 01110",
+            P: "11110 10001 10001 11110 10000 10000 10000", Q: "01110 10001 10001 10001 10101 10010 01101", R: "11110 10001 10001 11110 10100 10010 10001",
+            S: "01111 10000 10000 01110 00001 00001 11110", T: "11111 00100 00100 00100 00100 00100 00100", U: "10001 10001 10001 10001 10001 10001 01110",
+            V: "10001 10001 10001 10001 10001 01010 00100", W: "10001 10001 10001 10101 10101 11011 10001", X: "10001 10001 01010 00100 01010 10001 10001",
+            Y: "10001 10001 01010 00100 00100 00100 00100", Z: "11111 00001 00010 00100 01000 10000 11111",
+          };
+          const HEART = "0110110 1111111 1111111 0111110 0011100 0001000 0000000";
+          // one line of stitched words, with a heart at each end → an SVG
+          const sew = (line) => {
+            const cells = []; let x = 0;
+            const put = (rows, colour) => { const r = rows.split(" "); r.forEach((row, y) => [...row].forEach((on, cx) => { if (on === "1") cells.push([x + cx, y, colour]); })); x += r[0].length + 1; };
+            put(HEART, "h"); x += 2;
+            [...line.toUpperCase()].forEach((ch) => { if (G[ch]) put(G[ch], "w"); else x += 3; });
+            x += 1; put(HEART, "h");
+            const W = x - 1, s = 10;
+            return `<svg viewBox="-4 -4 ${W * s + 8} ${7 * s + 8}" aria-hidden="true">${cells.map(([cx, cy, k]) =>
+              `<path class="x x--${k}" style="--d:${(cx * 18)}ms" d="M${cx * s + 2} ${cy * s + 2}l6 6M${cx * s + 8} ${cy * s + 2}l-6 6" pathLength="1"/>`).join("")}</svg>`;
+          };
+          const words = ST.words.trim().split(/\s+/), half = Math.ceil(words.length / 2);
+          box.href = ST.link || box.href;
+          box.setAttribute("aria-label", `${ST.words}. ${ST.note || ""}`);
+          box.innerHTML = `<span class="hm-stitch__hoop">
+              <span class="hm-stitch__one">${sew(ST.words)}</span>
+              <span class="hm-stitch__two">${sew(words.slice(0, half).join(" "))}${sew(words.slice(half).join(" "))}</span>
+            </span>
+            ${ST.note ? `<span class="hm-stitch__note">${esc(ST.note)} <svg viewBox="0 0 40 20" aria-hidden="true"><path d="M2 10h30M24 3l8 7-8 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>` : ""}`;
+          // the stitches sew themselves in the first time the strip scrolls into view
+          if (reduceMotion || !("IntersectionObserver" in window)) box.classList.add("is-sewn");
+          else { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { box.classList.add("is-sewn"); io.disconnect(); } }), { threshold: .4 }); io.observe(box); }
+        }
+      }
 
       /* ---------- 2. little promises ---------- */
       $("[data-perks]").innerHTML = (S.badges || []).map((b) => `<div class="perk"><img src="${esc(b.icon)}" alt=""><div><b>${esc(b.title)}</b><span>${esc(b.text)}</span></div></div>`).join("");
@@ -158,19 +203,7 @@
         const bow = (cls) => `<svg class="bn-bow ${cls}" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 40C40 22 14 12 10 26s16 26 40 14zM50 40c10-18 36-28 40-14S74 52 50 40z" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linejoin="round"/><path d="M47 44C40 60 30 76 22 92M53 44c7 16 17 32 25 48" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/><circle cx="50" cy="40" r="6" fill="currentColor"/></svg>`;
         const spark = (cls) => `<svg class="bn-spark ${cls}" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2c5 32 16 43 48 48-32 5-43 16-48 48-5-32-16-43-48-48 32-5 43-16 48-48z" fill="currentColor"/></svg>`;
         const btn = (b, cls = "") => `<a class="bn-btn ${cls}" href="${esc(b.link)}">${esc(b.button || "shop now")}</a>`;
-        const ribbon = (t) => { const run = `<span>${esc(t)} · </span>`.repeat(8); return `<div class="bn-ribbon" aria-hidden="true"><div class="bn-ribbon__run">${run}${run}</div></div>`; };
         const LAYOUT = {
-          welcome: (b) => `
-            <div class="bn-stripes"></div>${ribbon(b.ribbon || "")}
-            <div class="bn-in bn-welcome">
-              <div class="bn-welcome__words">
-                <p class="bn-kicker">${esc(b.kicker || "")} ${spark("bn-spark--a")}</p>
-                <img class="bn-logo" src="images/logo.webp" alt="Sentimental Apple">
-                <p class="bn-tagline">${esc(b.tagline || "")} <span aria-hidden="true">˙⋆✮⋆˙</span></p>
-                <a class="bn-button" href="${esc(b.link)}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="var(--c-pink, #f6a9cb)" stroke="var(--c-deep, #de4e93)" stroke-width="4"/><circle cx="50" cy="50" r="33" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3"/><g fill="#fff"><circle cx="41" cy="41" r="6"/><circle cx="59" cy="41" r="6"/><circle cx="41" cy="59" r="6"/><circle cx="59" cy="59" r="6"/></g></svg><span>${esc(b.button || "explore now!")}</span></a>
-              </div>
-              <div class="bn-snaps">${(b.photos || []).slice(0, 2).map((src, k) => `<figure class="bn-snap bn-snap--${k + 1}" tabindex="0">${bow(k ? "bn-bow--teal" : "bn-bow--ink")}<img src="${esc(src)}" alt="" loading="lazy"></figure>`).join("")}</div>
-            </div>${ribbon(b.ribbon || "")}`,
           sale: (b) => `
             <div class="bn-stripes bn-stripes--band"></div>
             <div class="bn-in bn-sale">
@@ -237,8 +270,6 @@
           field.style.setProperty("--mx", ((e.clientX - r.left) / r.width - .5).toFixed(3));
           field.style.setProperty("--my", ((e.clientY - r.top) / r.height - .5).toFixed(3));
         });
-        // tap a photo on the welcome banner to bring it to the front
-        $$(".bn-snap", track).forEach((f) => { const front = () => { $$(".bn-snap", track).forEach((o) => o.classList.remove("is-front")); f.classList.add("is-front"); }; f.addEventListener("click", front); f.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); front(); } }); });
         if (B.length) { go(0); auto(); } else $(".hm-banners").remove();
       }
 

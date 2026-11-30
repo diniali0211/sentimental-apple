@@ -61,6 +61,17 @@ window.SITE = {
       { icon: "flower", color: "teal", title: "Kind to the planet", text: "Recycled paper, plastic-free packaging, compostable mailers." },
       { icon: "star", color: "butter", title: "Giving back", text: "5% of every order funds art supplies for local kids." },
     ],
+    // ---------- OUR VALUES PAGE (values.html) ----------
+    // The three promises above ("values") also show on that page.
+    mission: {
+      statement: "To make little paper things that help you slow down, make something with your hands and keep your feelings somewhere you can see them.",
+      signoff: "with love, the girls",
+      words: [
+        { word: "Cool", icon: "star", color: "butter", text: "Designs we'd actually stick on our own laptops. Never fussy, never trying too hard." },
+        { word: "Chic", icon: "heart", color: "pink", text: "Good paper, clean layouts and colours that go together. Cute, but grown up." },
+        { word: "Whimsical", icon: "apple", color: "apple", text: "A smiling apple here, a hidden heart there. Little surprises are kind of our thing." },
+      ],
+    },
     // Photos on the first spread (put your own in images/team/ and change these)
     photos: [
       { image: "images/home/bw-2.jpg", caption: "where the doodles happen" },
@@ -103,9 +114,13 @@ window.SITE = {
 
   // ---------- HOMEPAGE ----------
   home: {
-    kicker: "new: the autumn sticker drop",
-    title: "Little paper things for big feelings",
-    intro: "Stickers, notebooks and love-letter postcards, drawn and packed by hand for girls who still write things down.",
+    // The top of the homepage (the welcome banner with the pink cart)
+    kicker: "new: the autumn sticker drop",   // small pill above "welcome to" (leave "" for none)
+    hello: "welcome to",
+    tagline: "make room for making",
+    ribbon: "COOL. CHIC. WHIMSICAL.",         // scrolls along the red ribbons
+    // The cross-stitch strip under it. Letters available: A–Z and spaces.
+    stitch: { words: "MAKE ROOM FOR MAKING", note: "read our making guides", link: "journal.html#contents" },
     // Photos in the pink camera (press the shutter to flick through)
     cameraRoll: [
       { image: "images/home/photo-1.jpg", caption: "packing your orders, one bow at a time ♡", date: "02 11 '26" },
@@ -187,13 +202,9 @@ window.SITE = {
 
   // Big banners on the homepage. They're built in the page (not pictures), so the
   // words, buttons and photos can all be changed here.
-  // layout: "welcome" | "sale" | "collection" | "gallery"
+  // layout: "sale" | "collection" | "gallery"  (the welcome banner is the top of the homepage: see home above)
   // A banner can also just be a picture: { image: "images/banners/x.jpg", link, alt, caption }
   banners: [
-    { layout: "welcome", link: "shop.html", caption: "welcome to the club ♡",
-      kicker: "welcome to", tagline: "make room for making", button: "explore now!",
-      ribbon: "stationery · creative experiences · community",
-      photos: ["images/banners/photos/welcome-1.jpg", "images/banners/photos/welcome-2.jpg"] },
     { layout: "sale", link: "shop.html?col=our-favourites", caption: "the sale is on, babe",
       script: "Sale is live", title: "Grab your faves now at a discount!", button: "shop now",
       photos: ["images/banners/photos/sale-1.jpg", "images/banners/photos/sale-2.jpg"] },
@@ -288,20 +299,40 @@ window.SITE = {
       text: "Bring stickers you don't use, leave with ones you love. Hot chocolate on us." },
   ],
 
+  // The journal. kind: "guide" = its own article page, listed on the contents page,
+  // with a pinboard for sticky notes and drawings. kind: "spread" = a scrapbook spread in the book.
+  // In a guide's body, each item is a block:
+  //   "## A heading"   "- a bullet\n- another"   "1. a step\n2. next step"   "![caption](images/…jpg)"   or plain text.
   journal: [
-    { id: "first-spread", title: "How I set up my first journal spread", date: "2026-11-02", author: "Mia", icon: "notebook", color: "teal", tags: ["journalling", "how-to"],
+    { id: "first-spread", kind: "guide", title: "How I set up my first journal spread", date: "2026-11-02", author: "Mia", icon: "notebook", color: "teal", tags: ["journalling", "how-to"],
+      summary: "One page, two colours and room to breathe: an easy first spread.",
       likes: 48,
       body: [
         "My first spread was a mess, and I love it. Here's what I'd tell myself if I started again.",
-        "Start with one page, not a whole month. A tiny weekly box with three things you're looking forward to is plenty.",
-        "Pick two colours and stick to them. Teal and pink, obviously.",
-        "Leave space. Stickers look best when they have room to breathe.",
+        "## You'll need",
+        "- A dot-grid notebook\n- Two pens in colours you love\n- A handful of stickers",
+        "## Set it up",
+        "1. Start with one page, not a whole month. A tiny weekly box with three things you're looking forward to is plenty.\n2. Pick two colours and stick to them. Teal and pink, obviously.\n3. Leave space. Stickers look best when they have room to breathe.",
+        "That's it. Pin a picture of yours on the board below, we'd love to see it.",
       ],
       comments: [
         { name: "Hana", text: "The two colours tip changed everything for me!", date: "2026-11-03" },
         { name: "Jo", text: "Please do a monthly one next 🥺", date: "2026-11-04" },
       ] },
-    { id: "pen-pals", title: "Why we still write letters", date: "2026-10-18", author: "Ellie", icon: "envelope", color: "pink", tags: ["letters", "story"],
+    // Example guide: replace with your own
+    { id: "cross-stitch-heart", kind: "guide", title: "Cross-stitch your first tiny heart", date: "2026-11-20", author: "Ellie", icon: "heart", color: "pink", tags: ["make", "how-to"],
+      summary: "Twenty minutes, one colour of thread and a heart for your journal cover.",
+      likes: 12,
+      body: [
+        "Cross-stitch is just lots of little X shapes. Once you've done one, you can do a whole heart.",
+        "## You'll need",
+        "- A small square of aida fabric\n- Embroidery thread and a needle\n- A pencil",
+        "## Stitch it",
+        "1. Lightly mark the middle of your fabric with the pencil.\n2. Bring the needle up at the bottom left of a square and down at the top right. That's half a stitch.\n3. Come back up at the bottom right and down at the top left to finish the X.\n4. Follow the heart pattern row by row, keeping every top stitch going the same way.",
+        "Stick your finished heart on a journal cover, a card or a tote. Show us on the board below!",
+      ],
+      comments: [] },
+    { id: "pen-pals", kind: "spread", title: "Why we still write letters", date: "2026-10-18", author: "Ellie", icon: "envelope", color: "pink", tags: ["letters", "story"],
       likes: 72,
       body: [
         "A text disappears up the screen. A letter sits on a shelf for years.",
@@ -311,7 +342,7 @@ window.SITE = {
       comments: [
         { name: "Sam", text: "I just sent my first postcard to my gran 💌", date: "2026-10-20" },
       ] },
-    { id: "autumn-stickers", title: "Behind the scenes: the autumn sticker drop", date: "2026-09-29", author: "Mia", icon: "apple", color: "apple", tags: ["behind the scenes"],
+    { id: "autumn-stickers", kind: "spread", title: "Behind the scenes: the autumn sticker drop", date: "2026-09-29", author: "Mia", icon: "apple", color: "apple", tags: ["behind the scenes"],
       likes: 35,
       body: [
         "This drop started as a single apple doodle on a train.",

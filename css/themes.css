@@ -95,3 +95,7 @@ html[data-style="cybersigilism"] .btn:not(.btn--plain) { color: #0a0a0c; }
 /* homepage banners pick up the style's colours */
 html[data-style] .home .hm-banners { --bn-cream: var(--c-paper); --bn-wine: var(--c-deep); }
 html[data-style="cybersigilism"] .home .bn-btn { color: #0a0a0c; }
+html[data-style] .home .hm-stitch { background-color: var(--c-paper); }
+/* the top of the homepage, the values page and sticky notes in the dark styles */
+html[data-style] .home .hm-hero { --bn-cream: var(--c-paper); --bn-wine: var(--c-deep); }
+html[data-style="goth"] .vals [class*="c-"], html[data-style="cybersigilism"] .vals [class*="c-"] { --c2: var(--c-surface); }

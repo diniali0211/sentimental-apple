@@ -61,6 +61,8 @@
   background-image: radial-gradient(rgba(222,78,147,.16) 1.3px, transparent 1.6px); background-size: 9px 9px; }
 .care-title { margin: 0 0 14px; font: 400 40px/1 var(--f-script, "Great Vibes"), cursive; color: var(--deep); text-align: center; }
 .care ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.care-more { display: block; margin-top: 14px; text-align: center; font: 26px/1 var(--f-hand, "Reenie Beanie"), cursive; color: var(--navy); text-decoration-color: var(--deep); text-underline-offset: 4px; }
+.care-more:hover { color: var(--deep); }
 .care li { display: grid; grid-template-columns: 54px 1fr; gap: 14px; align-items: center; background: rgba(255,255,255,.7); padding: 8px 12px; border-radius: 10px; }
 .care li svg { width: 54px; }
 .care li b { display: block; font: 600 16px var(--f-body, "Hanken Grotesk"); }

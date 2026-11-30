@@ -108,6 +108,7 @@
     ["events.html", "Events", "events"],
     ["journal.html", "Journal", "journal"],
     ["about.html", "Our story", "about"],
+    ["values.html", "Our values", "values"],
     ["style.html", "Your style", "style"],
   ];
   /* the style picked on style.html (see js/theme.js) */
@@ -125,7 +126,7 @@
         <div class="wrap site-header__inner">
           ${logo()}
           <nav class="nav" id="nav" aria-label="Main">
-            ${NAV.map(([href, label, key]) => `<a href="${href}" ${key === page ? 'aria-current="page"' : ""}>${label}</a>`).join("")}
+            ${NAV.map(([href, label, key]) => `<a href="${href}" ${key === (page === "article" ? "journal" : page) ? 'aria-current="page"' : ""}>${label}</a>`).join("")}
           </nav>
           <div class="header-actions">
             ${styleChip()}
@@ -409,7 +410,8 @@
     journal() {
       // ---------- Digital scrapbook: flip through the posts like a real book ----------
       const root = $("[data-journal-root]");
-      const posts = S.journal;
+      const posts = S.journal.filter((p) => p.kind !== "guide");   // scrapbook spreads in the book
+      const guides = S.journal.filter((p) => p.kind === "guide");  // listed on the contents pages, open on article.html
       const single = matchMedia("(max-width: 760px)");
       const tilt = (i, base = 3) => ((i % 2 ? 1 : -1) * (base + (i % 3))).toFixed(1);
       const noteColors = ["butter", "blush", "mint", "teal"];
@@ -463,6 +465,14 @@
             </form>
             <span class="sb-pageno">${i * 2 + 2}</span>
           </div>`,
+        // Contents: guides (open the article page) on the left, scrapbook spreads (flip to them) on the right
+        contents: (list, first) => `<div class="sb-page ${first ? "sb-left sb-dots" : "sb-right sb-lined"} sb-contents">
+            ${first ? `<p class="sb-hand sb-contents__kicker">what's inside</p><h2>Contents</h2><h3 class="sb-contents__head">Guides</h3>` : `<h3 class="sb-contents__head">${list === null ? "Scrapbook spreads" : "More guides"}</h3>`}
+            <ol class="sb-toc">${list === null
+              ? posts.map((p, i) => `<li><button type="button" data-sb-post="${i + 1}"><span class="sb-toc__dot c-${p.color}">${art(p.icon, p.color)}</span><span><b>${esc(p.title)}</b><small>${shortDate(p.date)} · by ${esc(p.author)}</small></span><span class="sb-toc__go">turn to it</span></button></li>`).join("")
+              : list.length ? list.map((p) => `<li><a href="article.html?id=${encodeURIComponent(p.id)}"><span class="sb-toc__dot c-${p.color}">${art(p.icon, p.color)}</span><span><b>${esc(p.title)}</b><small>${esc(p.summary || "")}</small></span><span class="sb-toc__go">read</span></a></li>`).join("")
+              : `<li class="sb-hand sb-empty">Our first guides are on their way.</li>`}</ol>
+          </div>`,
         end: () => `<div class="sb-page sb-left sb-dots sb-end">
             ${art("envelope", "mint", "sb-end__art")}
             <h2>That's the last page, for now</h2>
@@ -473,8 +483,15 @@
         blank: () => `<div class="sb-page sb-blank"></div>`,
       };
 
-      // Pages in reading order: cover, then left + right for each post, then the end page
-      const order = [PAGES.cover()].concat(...posts.map((p, i) => [PAGES.left(p, i), PAGES.right(p, i)]), [PAGES.end()]);
+      // Contents pages: 5 guides a page, then the list of scrapbook spreads; always an even number of pages
+      const contents = [];
+      for (let k = 0; k < Math.max(1, guides.length); k += 5) contents.push(PAGES.contents(guides.slice(k, k + 5), k === 0));
+      contents.push(PAGES.contents(null, false));
+      if (contents.length % 2) contents.push(PAGES.blank());
+      const C = contents.length, CS = C / 2;   // contents pages, and the spreads they fill
+
+      // Pages in reading order: cover, contents, then left + right for each post, then the end page
+      const order = [PAGES.cover()].concat(contents, ...posts.map((p, i) => [PAGES.left(p, i), PAGES.right(p, i)]), [PAGES.end()]);
 
       root.innerHTML = `
         <div class="page-hero sb-hero"><h1>The journal</h1><p>Flip through our scrapbook. Click a page corner, use the arrow keys, or swipe.</p></div>
@@ -489,9 +506,13 @@
       const book = $("[data-book]");
       let leaves = [], flipped = 0, max = 0, isSingle = false;
 
-      // Which post (1-based) is showing, or 0 for cover / posts.length + 1 for the end
-      const currentPost = () => isSingle ? (flipped === 0 ? 0 : Math.ceil(flipped / 2)) : flipped;
-      const indexForPost = (n) => isSingle ? (n === 0 ? 0 : n * 2 - 1) : n;
+      // Which post (1-based) is showing: 0 = cover, -1 = contents, posts.length + 1 = the end
+      const currentPost = () => {
+        if (flipped === 0) return 0;
+        if (isSingle) return flipped <= C ? -1 : Math.ceil((flipped - C) / 2);
+        return flipped <= CS ? -1 : flipped - CS;
+      };
+      const indexForPost = (n) => n === 0 ? 0 : n === -1 ? 1 : isSingle ? C + n * 2 - 1 : CS + n;
 
       function build(startPost) {
         isSingle = single.matches;
@@ -525,10 +546,10 @@
         $("[data-sb-prev]").disabled = flipped === 0;
         $("[data-sb-next-btn]").disabled = flipped >= max;
         const n = currentPost();
-        $("[data-sb-status]").textContent = n === 0 ? "Cover" : n > posts.length ? "The end" : `Post ${n} of ${posts.length}`;
+        $("[data-sb-status]").textContent = n === 0 ? "Cover" : n === -1 ? "Contents" : n > posts.length ? "The end" : `Post ${n} of ${posts.length}`;
         $$("[data-sb-tab]").forEach((t) => t.setAttribute("aria-current", Number(t.dataset.sbTab) === n));
         const p = posts[n - 1];
-        history.replaceState(null, "", p ? `journal.html?post=${p.id}` : "journal.html");
+        history.replaceState(null, "", p ? `journal.html?post=${p.id}` : n === -1 ? "journal.html#contents" : "journal.html");
         document.title = p ? `${p.title} | ${S.name}` : `Journal | ${S.name}`;
       }
 
@@ -561,6 +582,7 @@
         $$("[data-sb-next]", book).forEach((b) => b.addEventListener("click", next));
         $$("[data-sb-prev-corner]", book).forEach((b) => b.addEventListener("click", prev));
         $$("[data-sb-go]", book).forEach((b) => b.addEventListener("click", () => go(Number(b.dataset.sbGo))));
+        $$("[data-sb-post]", book).forEach((b) => b.addEventListener("click", () => go(indexForPost(Number(b.dataset.sbPost)))));
         bindLikes(book);
         $$("[data-sb-form]", book).forEach((f) => f.addEventListener("submit", async (e) => {
           e.preventDefault();
@@ -582,7 +604,7 @@
       }
 
       // Washi-tape tabs to jump straight to a post
-      const tabs = [["0", "Cover", "teal"]].concat(posts.map((p, i) => [String(i + 1), p.title, p.color]), [[String(posts.length + 1), "The end", "butter"]]);
+      const tabs = [["0", "Cover", "teal"], ["-1", "Contents", "blush"]].concat(posts.map((p, i) => [String(i + 1), p.title, p.color]), [[String(posts.length + 1), "The end", "butter"]]);
       $("[data-sb-tabs]").innerHTML = tabs.map(([n, label, color], i) => `<button class="sb-tab c-${color}" type="button" data-sb-tab="${n}" style="rotate:${tilt(i, 1)}deg">${esc(label)}</button>`).join("");
       $$("[data-sb-tab]").forEach((t) => t.addEventListener("click", () => {
         const n = Number(t.dataset.sbTab);
@@ -607,7 +629,7 @@
 
       const startId = params.get("post");
       const startIdx = posts.findIndex((p) => p.id === startId);
-      build(startIdx >= 0 ? startIdx + 1 : 0);
+      build(startIdx >= 0 ? startIdx + 1 : location.hash === "#contents" ? -1 : 0);
     },
 
     // "Our story" lives in js/story.js
@@ -714,8 +736,10 @@
     S.products = products.data.map((p) => ({ id: p.id, name: p.name, price: Number(p.price), category: p.category, icon: p.icon, color: p.color, badge: p.badge || "", isNew: p.is_new, soldOut: p.sold_out, description: p.description || "", image: p.image || undefined, colors: Array.isArray(p.colors) ? p.colors : undefined,
       styles: Array.isArray(p.styles) ? p.styles : (localStyles[p.id] || []) }));
     const liked = likedPosts();
+    const localPosts = Object.fromEntries(S.journal.map((p) => [p.id, p])); // used until the guide columns exist
     S.journal = posts.data.map((p) => ({
       id: p.id, title: p.title, date: p.date, author: p.author, icon: p.icon, color: p.color, tags: p.tags || [], image: p.image || "",
+      kind: p.kind || (localPosts[p.id] || {}).kind || "spread", summary: p.summary ?? (localPosts[p.id] || {}).summary ?? "", cover: p.cover || "",
       likes: Math.max(0, p.likes - (liked.includes(p.id) ? 1 : 0)),
       body: (p.body || "").split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean),
       comments: (p.comments || []).sort((a, b) => new Date(a.created_at) - new Date(b.created_at)).map((c) => ({ name: c.name, text: c.body, date: c.created_at })),
@@ -725,7 +749,7 @@
   /* ---------- Go ---------- */
   const SA = { S, $, $$, esc, money, art, toast, fmtDate, plural, ICON, store, params, updateCounts,
     addToCart, addKitToCart, openCart, productById, catById, allComments, upcoming, KIT,
-    getWish, toggleWish, styleId, styleInfo, TRAIL,
+    getWish, toggleWish, styleId, styleInfo, TRAIL, likeBtn, bindLikes, extraComments,
     get sb() { return sb; }, get user() { return currentUser; }, get isAdmin() { return isAdmin; }, online: ONLINE };
   window.SA = SA;
   renderChrome();

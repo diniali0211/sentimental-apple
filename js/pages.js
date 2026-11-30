@@ -56,7 +56,8 @@
           <p class="form-msg" data-signup-msg role="alert"></p>
         </form>` : ""}
       </div>`;
-    const after = () => { location.href = params.get("next") === "checkout" ? "checkout.html" : location.pathname.split("/").pop() || "account.html"; };
+    const next = params.get("next") || "";
+    const after = () => { location.href = next === "checkout" ? "checkout.html" : /^article\.html\?id=[\w-]+(#[\w-]+)?$/.test(next) ? next : location.pathname.split("/").pop() || "account.html"; };
     const login = root.querySelector("[data-login]");
     login.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -296,12 +297,17 @@
 
       // ---------- Post editor ----------
       function editor(post, all) {
-        const p = post || { title: "", date: new Date().toISOString().slice(0, 10), author: "", tags: [], icon: "notebook", color: "teal", body: "", image: "", published: true };
+        const p = post || { title: "", kind: "spread", summary: "", date: new Date().toISOString().slice(0, 10), author: "", tags: [], icon: "notebook", color: "teal", body: "", image: "", published: true };
         let photo = p.image || "", file = null;
         body.innerHTML = `
           <form class="form auth-card editor" data-editor>
             <h2>${post ? "Edit post" : "New post"}</h2>
             <label>Title<input class="field" name="title" value="${esc(p.title)}" required maxlength="120"></label>
+            <label>Type<select class="field" name="kind">
+                <option value="spread" ${p.kind !== "guide" ? "selected" : ""}>Scrapbook spread (a page in the journal book)</option>
+                <option value="guide" ${p.kind === "guide" ? "selected" : ""}>Guide (on the contents page, opens as its own article with a pinboard)</option>
+              </select></label>
+            <label data-summary-row>Short summary <small class="muted">one line shown on the contents page</small><input class="field" name="summary" value="${esc(p.summary || "")}" maxlength="160"></label>
             <div class="editor-row">
               <label>Date<input class="field" type="date" name="date" value="${esc(p.date)}" required></label>
               <label>Written by<input class="field" name="author" value="${esc(p.author)}" maxlength="60"></label>
@@ -320,7 +326,7 @@
                 </div>
               </div>
             </fieldset>
-            <label>Your post <small class="muted">leave an empty line between paragraphs</small><textarea class="field" name="body" required style="min-height:260px">${esc(p.body)}</textarea></label>
+            <label>Your post <small class="muted">leave an empty line between paragraphs. In a guide you can also start a paragraph with <b>## </b> for a heading, lines with <b>- </b> for a list, <b>1. </b> for steps, or write <b>![caption](picture link)</b> for a picture.</small><textarea class="field" name="body" required style="min-height:260px">${esc(p.body)}</textarea></label>
             <label class="check"><input type="checkbox" name="published" ${p.published ? "checked" : ""}> Show this post on the journal (untick to keep it as a draft)</label>
             <div class="hero__ctas" style="margin:0"><button class="btn" type="submit">${post ? "Save changes" : "Publish post"}</button><button class="btn btn--plain" type="button" data-cancel>Cancel</button></div>
             <p class="form-msg" data-editor-msg role="alert"></p>
@@ -333,6 +339,8 @@
           f.querySelector("[data-remove-photo]").hidden = !photo;
         };
         preview();
+        const kindRow = () => { f.querySelector("[data-summary-row]").style.display = f.kind.value === "guide" ? "" : "none"; };
+        kindRow(); f.kind.addEventListener("change", kindRow);
         f.icon.addEventListener("change", preview); f.color.addEventListener("change", preview);
         f.photo.addEventListener("change", () => {
           file = f.photo.files[0] || null;
@@ -364,7 +372,7 @@
               id, title: f.title.value.trim(), date: f.date.value, author: f.author.value.trim(),
               tags: f.tags.value.split(",").map((t) => t.trim()).filter(Boolean),
               icon: f.icon.value, color: f.color.value, body: f.body.value.trim(), image: image || null,
-              published: f.published.checked,
+              published: f.published.checked, kind: f.kind.value, summary: f.summary.value.trim(),
             };
             const { error: saveErr } = await sb.from("posts").upsert(row);
             if (saveErr) throw new Error(saveErr.message);

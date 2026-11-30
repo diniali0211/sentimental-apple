@@ -17,13 +17,14 @@ You'll need:
 
 ## Step 2 — Create the tables
 
-> **Shortcut:** `supabase/setup-all.sql` contains all four files below in one. Paste it once and click Run.
+> **Shortcut:** `supabase/setup-all.sql` contains all the files below in one. Paste it once and click Run.
 
 1. In the project, open **SQL Editor → New query**.
 2. Open `supabase/migrations/001_shop.sql`, copy everything, paste it in, then click **Run**. You should see *Success*.
 3. Do the same with `supabase/migrations/002_starter_content.sql`. This copies the current products and journal posts in.
 4. Then `supabase/migrations/003_product_colours.sql`. This lets products come in colours (the dots on the homepage).
 5. Then `supabase/migrations/004_styles.sql`. This tags products with styles for the **Find your style** page, and lets a customer's style follow their account.
+6. Then `supabase/migrations/005_guides.sql`. This adds journal guides, the pinboard for sticky notes and drawings, and makes comments on guides need an account.
 
 From now on, **products are edited in Supabase** (Table Editor → `products`), not in `js/data.js`. A product's colour dots go in its `colors` column, e.g. `[["#83c3c3","Teal"],["#f177ae","Pink"]]`.
 Everything else in `data.js` (banners, events, story, colours) still comes from that file.

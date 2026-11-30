@@ -455,6 +455,19 @@ section { padding: clamp(3rem, 7vw, 5.5rem) 0; }
 .sb-labels span { position: relative; background: var(--c-surface, #fff); border: 2px solid var(--ink); border-radius: 6px 14px 14px 6px; padding: .05em .8em .05em 1.3em; font-weight: 800; font-size: .8rem; }
 .sb-labels span::before { content: ""; position: absolute; left: 6px; top: 50%; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); translate: 0 -50%; }
 .sb-right h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); margin-bottom: .2em; }
+/* journal contents pages */
+.sb-contents h2 { font-size: clamp(2rem, 3.6vw, 2.8rem); margin: 0 0 .3em; }
+.sb-contents__kicker { margin: 0; font-size: 1.4rem; color: var(--pink); rotate: -2deg; }
+.sb-contents__head { margin: .2rem 0 .6rem; font-size: 1rem; letter-spacing: .04em; color: var(--ink-soft); font-family: var(--font-body, inherit); font-weight: 800; }
+.sb-toc { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; overflow: auto; }
+.sb-toc a, .sb-toc button { width: 100%; display: grid; grid-template-columns: 46px 1fr auto; align-items: center; gap: .8rem; padding: .55rem .7rem; border-radius: 14px; border: 2px solid transparent;
+  background: color-mix(in srgb, var(--c-surface, #fff) 80%, transparent); color: var(--ink); text-decoration: none; text-align: left; font: inherit; cursor: pointer; transition: border-color .2s, transform .2s; }
+.sb-toc a:hover, .sb-toc a:focus-visible, .sb-toc button:hover, .sb-toc button:focus-visible { border-color: var(--ink); transform: translateX(4px) rotate(-.4deg); }
+.sb-toc b { display: block; line-height: 1.25; font-size: clamp(.92rem, 1.4vw, 1.05rem); }
+.sb-toc small { display: block; color: var(--ink-soft); font-weight: 600; line-height: 1.35; margin-top: .15rem; font-size: .82rem; }
+.sb-toc__dot { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--c2); }
+.sb-toc__dot svg { width: 30px; height: 30px; }
+.sb-toc__go { font-family: var(--f-hand, "Caveat"), cursive; font-weight: 700; font-size: 1.2rem; color: var(--pink); white-space: nowrap; }
 .sb-meta { font-weight: 700; color: var(--ink-soft); font-size: .9rem; margin-bottom: .6rem; }
 .sb-body { overflow-y: auto; flex: 1 1 auto; min-height: 60px; }
 .sb-body p { font-size: .98rem; line-height: 1.85rem; margin: 0 0 .3rem; }

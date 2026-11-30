@@ -13,6 +13,8 @@ A cute, standalone shop website. Plain HTML, CSS and JavaScript, so there's no S
 | Journal: a flip-through scrapbook (likes and sticky-note comments) | `journal.html` |
 | Our story: a magazine spread with the founder & co-founder profiles | `about.html` |
 | Find your style: a 6-question quiz, five styles to browse, and the whole site changes to the one you wear | `style.html` |
+| A journal guide, with its pinboard (sticky notes and drawings) and comments | `article.html?id=…` |
+| Our values: the mission letter, the three words and our promises | `values.html` |
 | Check out | `checkout.html` |
 | Your account (customers: log in, details, past orders) | `account.html` |
 | Shop admin (owner: write posts with photos, delete notes, manage orders) | `admin.html` |
@@ -23,6 +25,14 @@ A cute, standalone shop website. Plain HTML, CSS and JavaScript, so there's no S
 A clean layout in the brand colours: teal hero, little promises (icons), "Shop our faves" with tabs and a feature picture, categories, banners, new arrivals, collections, **Build your journal kit** (drag products onto a page; 3+ pieces = 15% off, checked again at checkout), the pink **camera** gallery, reviews and the newsletter.
 
 To tint the camera photos pink, set `home.pinkPhotos: true` in `js/data.js`.
+
+## Journal guides
+
+The journal opens on a cover, then **contents pages**: guides on the left (each opens its own page, `article.html`), scrapbook spreads on the right (they flip the book to that spread).
+
+- To write a guide: **Shop admin → Journal posts → New post**, set **Type** to **Guide** and add a short summary. In the post, start a paragraph with `## ` for a heading, lines with `- ` for a list, `1. ` for steps, or `![caption](picture link)` for a picture.
+- Under each guide, logged-in customers can pin sticky notes or little drawings on the pinboard (and drag their own around), and leave comments. You can remove any note or comment from the guide page while you're logged in as an admin.
+- The "MAKE ROOM FOR MAKING" cross-stitch strip on the homepage links to the contents page (words and link in `js/data.js` → `home.stitch`).
 
 ## Find your style
 

@@ -19,11 +19,14 @@
 
   <!-- 1. Hero -->
   <section class="hm-hero">
+    <div class="bn-stripes" aria-hidden="true"></div>
+    <div class="bn-ribbon" data-ribbon aria-hidden="true"></div>
     <div class="hm-wrap hm-hero__in">
       <div class="hm-hero__copy">
         <span class="kicker" data-kicker></span>
-        <h1 data-title></h1>
-        <p data-intro></p>
+        <p class="bn-kicker"><span data-hello></span> <svg class="bn-spark" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2c5 32 16 43 48 48-32 5-43 16-48 48-5-32-16-43-48-48 32-5 43-16 48-48z" fill="currentColor"/></svg></p>
+        <h1 class="hm-hero__logo"><img class="bn-logo" src="images/logo.webp" alt="Sentimental Apple" width="640" height="470"></h1>
+        <p class="bn-tagline"><span data-tagline></span> <span aria-hidden="true">˙⋆✮⋆˙</span></p>
         <div class="hm-ctas"><a class="pill pill--navy" href="shop.html">Shop now</a><a class="pill pill--line" href="#kit">Build a kit</a></div>
       </div>
       <div class="hm-hero__pic">
@@ -88,7 +91,11 @@
         <span class="hm-peek-hint">psst... peel a sticker off &amp; pop it in the cart ♡</span>
       </div>
     </div>
+    <div class="bn-ribbon" data-ribbon aria-hidden="true"></div>
   </section>
+
+  <!-- 1b. Cross-stitch banner (words and link in data.js → home.stitch) -->
+  <a class="hm-stitch" data-stitch href="journal.html#contents"></a>
 
   <!-- 2. Little promises -->
   <section class="hm-perks"><div class="hm-wrap" data-perks></div></section>

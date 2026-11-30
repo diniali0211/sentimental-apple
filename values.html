@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our values | Sentimental Apple</title>
+  <meta name="description" content="What Sentimental Apple stands for: our mission, our three words and the promises we keep.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@400;600;700;800;900&family=Shrikhand&family=Reenie+Beanie&family=Great+Vibes&family=Abril+Fatface&family=Hanken+Grotesk:wght@400;600;800&family=Bodoni+Moda:ital@1&family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/values.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <script src="js/theme.js"></script>
+</head>
+<body data-page="values">
+<main id="main" class="vals">
+
+  <!-- 1. The mission, written as a letter -->
+  <section class="vals-letter-wrap">
+    <div class="vals-letter">
+      <svg class="vals-seal" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4c8 0 10 6 17 8s13-1 17 6-1 12 1 19 9 9 9 17-7 10-9 17 3 13-3 18-12 2-18 5-9 7-17 7-10-6-17-8-13 1-17-6 1-12-1-19-9-9-9-17 7-10 9-17-3-13 3-18 12-2 18-5 9-6 17-6z" fill="var(--c-deep, #de4e93)"/><circle cx="50" cy="50" r="30" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.5"/><path d="M50 66C36 56 30 48 32 40c2-8 13-10 18-2 5-8 16-6 18 2 2 8-4 16-18 26z" fill="#fff"/></svg>
+      <p class="vals-hand">our mission</p>
+      <h1 class="vals-statement" data-statement></h1>
+      <p class="vals-sign" data-signoff></p>
+    </div>
+  </section>
+
+  <!-- 2. Cool. Chic. Whimsical. as postage stamps -->
+  <section class="vals-words" aria-labelledby="words-title">
+    <div class="vals-wrap">
+      <h2 id="words-title" class="vals-h2">Three words for everything we make</h2>
+      <p class="vals-sub">Hover over a stamp (or tap it) to post it.</p>
+      <div class="vals-stamps" data-stamps></div>
+    </div>
+  </section>
+
+  <!-- 3. The promises, as gift tags on a string -->
+  <section class="vals-promises" aria-labelledby="promises-title">
+    <div class="vals-wrap">
+      <h2 id="promises-title" class="vals-h2">What we promise</h2>
+      <div class="vals-line" aria-hidden="true"></div>
+      <ul class="vals-tags" data-tags></ul>
+    </div>
+  </section>
+
+  <section class="vals-end">
+    <div class="vals-wrap">
+      <p class="vals-hand">want the whole story?</p>
+      <div class="vals-ctas"><a class="vals-btn vals-btn--pink" href="about.html">Read our story</a><a class="vals-btn" href="shop.html">Visit the shop</a></div>
+    </div>
+  </section>
+</main>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/values.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

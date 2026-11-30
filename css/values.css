@@ -1,0 +1,73 @@
+/* =========================================================
+   SENTIMENTAL APPLE — OUR VALUES (values.html)
+   A letter (the mission), postage stamps (our three words)
+   and gift tags on a string (our promises).
+   ========================================================= */
+.vals { --navy: var(--c-ink, #2e2460); --pink: var(--c-pink, #f177ae); --deep: var(--c-deep, #de4e93); --teal: var(--c-teal, #83c3c3); --cream: var(--c-cream, #fdfbe0); --blush: var(--c-blush, #fcd6e7);
+  color: var(--navy); font-family: var(--f-body, "Hanken Grotesk"), system-ui, sans-serif; background: var(--cream); overflow: hidden; }
+.vals-wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.vals-hand { margin: 0; font: 400 34px/1 var(--f-hand, "Reenie Beanie"), cursive; color: var(--deep); }
+.vals-h2 { margin: 0 0 8px; font: 400 clamp(34px, 4.6vw, 56px)/1.05 var(--f-head, "Shrikhand"), serif; color: var(--navy); text-align: center; }
+.vals-sub { max-width: none; margin: 0 auto 40px; text-align: center; font: 26px/1 var(--f-hand, "Reenie Beanie"), cursive; }
+
+/* ---------- 1. the mission letter ---------- */
+.vals-letter-wrap { padding: clamp(50px, 7vw, 90px) 20px clamp(60px, 8vw, 100px);
+  background: radial-gradient(rgba(46, 36, 96, .08) 1.2px, transparent 1.5px) 0 0 / 22px 22px, var(--cream); }
+.vals-letter { position: relative; width: min(860px, 100%); margin-inline: auto; padding: clamp(46px, 6vw, 70px) clamp(26px, 6vw, 80px) clamp(36px, 5vw, 56px);
+  background: var(--c-surface, #fff) repeating-linear-gradient(transparent 0 43px, color-mix(in srgb, var(--teal) 40%, transparent) 43px 45px);
+  background-position: 0 30px; border-radius: 6px; rotate: -1deg; box-shadow: 0 30px 50px -30px rgba(46, 36, 96, .55); }
+.vals-letter::before { content: ""; position: absolute; top: 0; bottom: 0; left: clamp(16px, 3vw, 44px); width: 2px; background: color-mix(in srgb, var(--pink) 60%, transparent); }
+.vals-seal { position: absolute; top: -40px; right: clamp(20px, 6vw, 70px); width: 96px; rotate: 12deg; filter: drop-shadow(0 6px 8px rgba(46, 36, 96, .3)); transition: rotate .5s cubic-bezier(.3, 1.6, .5, 1); }
+.vals-letter:hover .vals-seal { rotate: -8deg; }
+.vals-statement { margin: 10px 0 22px; font: 400 clamp(30px, 4.2vw, 52px)/1.12 var(--f-head, "Shrikhand"), serif; color: var(--navy); text-wrap: balance; }
+.vals-sign { margin: 0; text-align: right; font: 400 clamp(38px, 4.4vw, 54px)/1 var(--f-script, "Great Vibes"), cursive; color: var(--deep); }
+
+/* ---------- 2. postage stamps ---------- */
+.vals-words { padding: clamp(60px, 8vw, 100px) 0; background: var(--teal); }
+.vals-words .vals-h2, .vals-words .vals-sub { color: var(--navy); }
+.vals-stamps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }
+.vals-stamp { position: relative; padding: 14px; border: 0; cursor: pointer; text-align: center; color: var(--navy); font: inherit;
+  /* perforated stamp edge: holes in the white border ring, the coloured middle covers the rest */
+  background: radial-gradient(circle, transparent 6px, var(--c-surface, #fff) 6.5px) -9px -9px / 18px 18px;
+  rotate: var(--tilt); filter: drop-shadow(0 16px 18px rgba(46, 36, 96, .28)); transition: rotate .35s cubic-bezier(.3, 1.5, .5, 1), translate .35s cubic-bezier(.3, 1.5, .5, 1); }
+.vals-stamp__in { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; height: 100%; padding: 22px 18px 26px; background: var(--c2); border: 2px solid color-mix(in srgb, var(--c) 70%, var(--navy)); }
+.vals-stamp__value { align-self: flex-start; font: 800 15px/1 var(--f-body, "Hanken Grotesk"), sans-serif; letter-spacing: .04em; }
+.vals-stamp__art { width: 96px; height: 96px; filter: drop-shadow(0 6px 6px rgba(46, 36, 96, .2)); }
+.vals-stamp__word { font: 400 clamp(34px, 3.6vw, 50px)/1 var(--f-head, "Shrikhand"), serif; color: var(--navy); }
+.vals-stamp__text { font-size: 16px; line-height: 1.55; max-width: 24em; }
+.vals-stamp:hover, .vals-stamp:focus-visible { rotate: 0deg; translate: 0 -8px; }
+.vals-stamp:focus-visible { outline: none; filter: drop-shadow(0 0 0 var(--navy)) drop-shadow(0 16px 18px rgba(46, 36, 96, .28)); }
+.vals-postmark { z-index: 2; position: absolute; top: 18px; right: -18px; width: 62%; color: color-mix(in srgb, var(--navy) 75%, transparent); opacity: 0; scale: 1.5; rotate: -14deg; transition: opacity .25s, scale .35s cubic-bezier(.3, 1.6, .5, 1); pointer-events: none; mix-blend-mode: multiply; }
+.vals-stamp:hover .vals-postmark, .vals-stamp[aria-pressed="true"] .vals-postmark { opacity: .85; scale: 1; }
+
+/* ---------- 3. gift tags on a string ---------- */
+.vals-promises { padding: clamp(60px, 8vw, 100px) 0 clamp(70px, 8vw, 110px); }
+.vals-line { height: 40px; margin: 26px -20px -8px; background: no-repeat center / 100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 40' preserveAspectRatio='none'%3E%3Cpath d='M0 6 Q500 46 1000 6' fill='none' stroke='%23b78a5a' stroke-width='3' stroke-dasharray='10 5'/%3E%3C/svg%3E"); }
+.vals-tags { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 56px); }
+.vals-tag { position: relative; padding: 64px 26px 30px; text-align: center; background: var(--c2); border: 2px solid var(--navy);
+  clip-path: polygon(50% 0, 100% 16%, 100% 100%, 0 100%, 0 16%); border-radius: 0 0 16px 16px; transform-origin: 50% -30px;
+  animation: vals-swing 4.5s ease-in-out infinite; animation-delay: var(--d); }
+.vals-tag:nth-child(2) { margin-top: 26px; }
+.vals-tag::before { content: ""; position: absolute; left: 50%; top: -30px; width: 2px; height: 46px; background: #b78a5a; translate: -50% 0; }
+.vals-tag__hole { position: absolute; top: 22px; left: 50%; translate: -50% 0; width: 18px; height: 18px; border-radius: 50%; background: var(--cream); border: 2px solid var(--navy); }
+.vals-tag__art { width: 70px; height: 70px; margin: 0 auto 10px; }
+.vals-tag h3 { margin: 0 0 8px; font: 400 30px/1.1 var(--f-head, "Shrikhand"), serif; color: var(--navy); }
+.vals-tag p { margin: 0; font-size: 16px; line-height: 1.55; }
+@keyframes vals-swing { 0%, 100% { rotate: calc(var(--swing) * -1); } 50% { rotate: var(--swing); } }
+.vals-tag:hover { animation-play-state: paused; }
+
+/* ---------- 4. the end ---------- */
+.vals-end { padding: 0 0 clamp(70px, 8vw, 100px); text-align: center; }
+.vals-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 18px; }
+.vals-btn { display: inline-block; padding: 14px 28px; border-radius: 999px; border: 2px solid var(--navy); background: var(--c-surface, #fff); color: var(--navy); font: 700 16px var(--f-body, "Hanken Grotesk"), sans-serif; text-decoration: none; transition: transform .2s; }
+.vals-btn--pink { background: var(--pink); }
+.vals-btn:hover { transform: rotate(-2deg) translateY(-2px); }
+
+@media (max-width: 860px) {
+  .vals-stamps { grid-template-columns: 1fr; max-width: 420px; margin-inline: auto; }
+  .vals-tags { grid-template-columns: 1fr; max-width: 380px; margin-inline: auto; gap: 60px; }
+  .vals-tag:nth-child(2) { margin-top: 0; }
+  .vals-line { display: none; }
+  .vals-seal { width: 74px; top: -30px; }
+}
+@media (prefers-reduced-motion: reduce) { .vals-tag { animation: none; } .vals-stamp, .vals-seal, .vals-postmark { transition: none; } }

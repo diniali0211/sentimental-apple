@@ -39,14 +39,13 @@ body[data-page="home"] { background: var(--c-surface, #fff); }
 .home .hm-more { font: 600 15px var(--f-body, "Hanken Grotesk"); text-decoration: none; border-bottom: 2px solid var(--pink); padding-bottom: 2px; }
 
 /* 1. hero */
-.home .hm-hero { position: relative; overflow: hidden; background: var(--teal); padding: 70px 0 110px;
-  background-image: radial-gradient(rgba(255,255,255,.18) 1.4px, transparent 1.6px); background-size: 22px 22px; }
-.home .hm-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 40px; background: var(--c-surface, #fff);
-  clip-path: polygon(0 60%, 5% 40%, 11% 65%, 18% 35%, 26% 60%, 33% 42%, 41% 66%, 49% 38%, 57% 62%, 64% 40%, 72% 64%, 80% 36%, 87% 60%, 94% 42%, 100% 58%, 100% 100%, 0 100%); }
-.home .hm-hero__in { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.home .hm-hero { --bn-cream: #fcf9e0; --bn-wine: #8e1b2a; position: relative; overflow: hidden; background: var(--bn-cream); }
+.home .hm-hero > .bn-stripes { position: relative; height: 64px; }
+.home .hm-hero__in { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding-block: 34px 56px; }
+.home .hm-hero__logo { margin: 0; }
+.home .hm-hero .bn-kicker { margin-top: 4px; }
+.home .hm-hero .hm-ctas { margin-top: 26px; }
 .home .kicker { display: inline-block; background: var(--c-surface, #fff); color: var(--rose); font: 600 14px var(--f-body, "Hanken Grotesk"); padding: 6px 14px; border-radius: 999px; margin-bottom: 18px; }
-.home .hm-hero h1 { margin: 0 0 18px; font: 400 62px/1.02 var(--f-head, "Shrikhand"), serif; color: var(--plum); }
-.home .hm-hero p { margin: 0 0 30px; font: 18px/1.6 var(--f-body, "Hanken Grotesk"); color: var(--plum); max-width: 30em; }
 .home .hm-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
 .home .hm-hero__pic { position: relative; aspect-ratio: 6 / 5; }
 .home .hm-cart { position: absolute; left: 4%; top: 10%; width: 88%; filter: drop-shadow(0 22px 22px rgba(46,36,96,.22)); }
@@ -55,7 +54,7 @@ body[data-page="home"] { background: var(--c-surface, #fff); }
 .home .hm-peek--2 { animation-delay: -1s; } .home .hm-peek--3 { animation-delay: -2s; } .home .hm-peek--4 { animation-delay: -.5s; } .home .hm-peek--5 { animation-delay: -3s; }
 .home .hm-peek.was-dragged, .home .hm-peek.is-dragging { animation: none; }
 @keyframes floaty { 50% { translate: 0 -10px; } }
-.home .hm-spark { position: absolute; width: 30px; opacity: .9; animation: twinkle 2.6s ease-in-out infinite; pointer-events: none; }
+.home .hm-spark { position: absolute; width: 30px; opacity: .9; color: var(--pink); animation: twinkle 2.6s ease-in-out infinite; pointer-events: none; }
 .home .hm-spark--1 { left: 4%; top: 8%; } .home .hm-spark--2 { right: 6%; top: 46%; width: 22px; animation-delay: .8s; } .home .hm-spark--3 { left: 46%; top: 2%; width: 18px; animation-delay: 1.5s; }
 @keyframes twinkle { 50% { scale: .6; opacity: .4; } }
 .home .hm-peek { position: absolute; width: 96px; z-index: 3; cursor: grab; touch-action: none; transition: scale .15s, filter .15s; }
@@ -131,10 +130,10 @@ body[data-page="home"] { background: var(--c-surface, #fff); }
 
 /* shared pieces */
 .home .bn-stripes { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, var(--teal) 0 26px, var(--bn-cream) 26px 52px, var(--rose) 52px 78px, var(--bn-cream) 78px 104px, var(--plum) 104px 130px, var(--bn-cream) 130px 156px, var(--pink) 156px 182px, var(--bn-cream) 182px 208px); }
-.home .bn--welcome .bn-stripes { position: relative; inset: auto; height: 64px; border-radius: 0; }
 .home .bn-ribbon { position: relative; z-index: 3; background: var(--bn-wine); color: #fff7f0; overflow: hidden; white-space: nowrap; font: 21px/30px var(--f-hand, "Reenie Beanie"), cursive; letter-spacing: .02em; border-block: 2px solid color-mix(in srgb, var(--bn-wine) 60%, #000); }
 .home .bn-ribbon__run { display: inline-block; animation: bn-marquee 38s linear infinite; }
 .home .bn-ribbon:last-child .bn-ribbon__run { animation-direction: reverse; }
+.home .hm-hero .bn-ribbon { font-size: 24px; letter-spacing: .12em; }
 @keyframes bn-marquee { to { transform: translateX(-50%); } }
 .home .bn-bow { position: absolute; width: 64px; height: 64px; color: var(--plum); transform-origin: 50% 40%; animation: bn-sway 3.6s ease-in-out infinite; }
 @keyframes bn-sway { 50% { transform: rotate(-9deg); } }
@@ -151,30 +150,41 @@ body[data-page="home"] { background: var(--c-surface, #fff); }
 .home .bn-text { margin: 0; font: 500 16px/1.6 var(--f-body, "Hanken Grotesk"); letter-spacing: .06em; color: var(--plum); max-width: 30em; }
 .home .bn-small { margin: 0 0 10px; font: 400 18px/1 "Instrument Serif", serif; letter-spacing: .25em; text-transform: uppercase; }
 
-/* 1. welcome */
-.home .bn-welcome { justify-content: space-between; gap: 32px; padding-block: 18px; }
-.home .bn-welcome__words { position: relative; flex: 1 1 52%; padding: 10px 0 20px; }
-.home .bn-kicker { margin: 0; font: 400 clamp(52px, 6vw, 84px)/.9 var(--f-hand, "Reenie Beanie"), cursive; color: var(--plum); }
+/* 1b. cross-stitch strip: aida cloth with stitched words, links to the guides */
+.home .hm-stitch { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 30px 24px 26px; text-decoration: none; color: var(--plum);
+  background-color: #fffdf3;
+  background-image: linear-gradient(90deg, rgba(120,100,70,.07) 1px, transparent 1px), linear-gradient(rgba(120,100,70,.07) 1px, transparent 1px);
+  background-size: 6px 6px; border-bottom: 2px dashed color-mix(in srgb, var(--rose) 45%, transparent); }
+.home .hm-stitch__hoop { position: relative; display: block; width: min(1060px, 100%); padding: 18px 26px; border-radius: 14px;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--plum) 10%, transparent); transition: transform .35s cubic-bezier(.3,1.5,.5,1); }
+.home .hm-stitch__hoop::before { content: ""; position: absolute; inset: 7px; border-radius: 9px; border: 2px dashed var(--teal); pointer-events: none; }
+.home .hm-stitch svg { display: block; width: 100%; height: auto; overflow: visible; }
+.home .hm-stitch__two { display: none; }
+.home .hm-stitch__two svg + svg { margin-top: 12px; }
+.home .hm-stitch .x { fill: none; stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .5s ease var(--d), stroke .3s; }
+.home .hm-stitch .x--w { stroke: var(--rose); }
+.home .hm-stitch .x--h { stroke: var(--teal); }
+.home .hm-stitch.is-sewn .x { stroke-dashoffset: 0; }
+.home .hm-stitch:hover .hm-stitch__hoop, .home .hm-stitch:focus-visible .hm-stitch__hoop { transform: rotate(-.6deg) scale(1.015); }
+.home .hm-stitch:hover .x--w, .home .hm-stitch:focus-visible .x--w { stroke: var(--plum); }
+.home .hm-stitch:hover .x--h { stroke: var(--rose); }
+.home .hm-stitch__note { display: inline-flex; align-items: center; gap: 8px; font: 30px/1 var(--f-hand, "Reenie Beanie"), cursive; }
+.home .hm-stitch__note svg { width: 30px; transition: transform .25s; }
+.home .hm-stitch:hover .hm-stitch__note svg { transform: translateX(6px); }
+.home .hm-stitch:focus-visible { outline: 3px solid var(--rose); outline-offset: -6px; }
+@media (max-width: 760px) {
+  .home .hm-stitch__one { display: none; } .home .hm-stitch__two { display: block; }
+  .home .hm-stitch__hoop { padding: 16px 18px; }
+  .home .hm-stitch__note { font-size: 26px; }
+}
+
+/* welcome words, used at the top of the homepage */
+.home .bn-kicker { margin: 0; font: 400 clamp(48px, 5vw, 70px)/.9 var(--f-hand, "Reenie Beanie"), cursive; color: var(--plum); }
 .home .bn-kicker .bn-spark { color: var(--rose); }
-.home .bn-logo { display: block; width: min(430px, 82%); margin: -6px 0 0 clamp(20px, 8vw, 120px); filter: drop-shadow(0 8px 10px rgba(46,36,96,.18)); animation: bn-bob 5s ease-in-out infinite; transition: transform .3s; }
+.home .bn-logo { display: block; width: min(340px, 72%); height: auto; margin: -2px 0 0 clamp(20px, 5vw, 80px); filter: drop-shadow(0 8px 10px rgba(46,36,96,.18)); animation: bn-bob 5s ease-in-out infinite; transition: transform .3s; }
 .home .bn-logo:hover { transform: rotate(-3deg) scale(1.04); animation-play-state: paused; }
 @keyframes bn-bob { 50% { translate: 0 -8px; } }
-.home .bn-tagline { margin: 6px 0 0 clamp(120px, 20vw, 290px); font: 400 clamp(26px, 2.6vw, 36px)/1 var(--f-hand, "Reenie Beanie"), cursive; }
-.home .bn-button { position: absolute; left: 0; bottom: 6px; width: 120px; height: 120px; display: grid; place-items: center; text-decoration: none; }
-.home .bn-button svg { width: 84px; height: 84px; filter: drop-shadow(0 6px 6px rgba(46,36,96,.25)); transition: transform .6s cubic-bezier(.3,1.6,.5,1); }
-.home .bn-button:hover svg, .home .bn-button:focus-visible svg { transform: rotate(200deg) scale(1.08); }
-.home .bn-button span { position: absolute; inset: auto -12px -14px auto; font: 24px/1 var(--f-hand, "Reenie Beanie"), cursive; color: var(--plum); transform: rotate(-12deg); }
-.home .bn-snaps { position: relative; flex: 0 0 44%; height: clamp(320px, 32vw, 440px); }
-.home .bn-snap { position: absolute; margin: 0; width: 58%; padding: 10px; background: #fff; box-shadow: 0 16px 30px -18px rgba(46,36,96,.6); cursor: pointer; transition: transform .35s cubic-bezier(.3,1.4,.5,1), box-shadow .35s; }
-.home .bn-snap img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
-.home .bn-snap--1 { left: 0; top: 0; z-index: 1; transform: rotate(-3deg); }
-.home .bn-snap--2 { right: 0; bottom: 0; z-index: 2; transform: rotate(2.5deg); }
-.home .bn-snap:hover, .home .bn-snap:focus-visible { transform: rotate(0) scale(1.04); box-shadow: 0 24px 40px -18px rgba(46,36,96,.7); }
-.home .bn-snap.is-front { z-index: 3; }
-.home .bn-snap .bn-bow { width: 58px; height: 58px; top: -26px; z-index: 2; }
-.home .bn-snap--1 .bn-bow { left: -22px; }
-.home .bn-snap--2 .bn-bow { right: -22px; animation-delay: -1.8s; }
-.home .bn-bow--teal { color: var(--teal); }
+.home .bn-tagline { margin: 4px 0 0 clamp(80px, 12vw, 200px); font: 400 clamp(26px, 2.6vw, 36px)/1 var(--f-hand, "Reenie Beanie"), cursive; color: var(--plum); }
 
 /* 2. sale */
 .home .bn--sale { background: transparent; }
@@ -350,9 +360,8 @@ body[data-page="home"] { background: var(--c-surface, #fff); }
 @media (max-width: 899px) {
   .home .hm-sec { padding: 50px 0; }
   .home .hm-head h2, .home .cam-copy h2 { font-size: 26px; }
-  .home .hm-hero { padding: 40px 0 80px; }
-  .home .hm-hero__in { grid-template-columns: 1fr; gap: 34px; }
-  .home .hm-hero h1 { font-size: 42px; }
+  .home .hm-hero__in { grid-template-columns: 1fr; gap: 34px; padding-block: 24px 50px; }
+  .home .hm-hero > .bn-stripes { height: 40px; }
   .home .hm-peek { width: 64px !important; }
   .home .hm-peek-hint { font-size: 22px; bottom: -40px; }
   .home .hm-hero__pic { margin-bottom: 36px; }
@@ -387,11 +396,8 @@ body[data-page="home"] { background: var(--c-surface, #fff); }
 /* banners on tablets and phones */
 @media (max-width: 899px) {
   .home .hm-banners { --bn-h: auto; }
-  .home .bn-welcome { flex-direction: column; align-items: stretch; gap: 10px; padding-block: 18px 30px; }
-  .home .bn-welcome__words { padding-bottom: 110px; }
-  .home .bn-logo { margin-left: 12%; width: 74%; }
-  .home .bn-tagline { margin-left: 30%; }
-  .home .bn-snaps { flex-basis: auto; height: 300px; width: min(440px, 100%); margin-inline: auto; }
+  .home .bn-logo { margin-left: 8%; width: 76%; }
+  .home .bn-tagline { margin-left: 26%; }
   .home .bn-sale { flex-direction: column; justify-content: center; padding-block: 34px; }
   .home .bn-film { position: relative; left: auto; top: auto; bottom: auto; transform: rotate(-2deg); width: 100%; height: 190px; padding: 22px 0; margin-bottom: 30px; }
   .home .bn-film::before, .home .bn-film::after { left: 0; right: 0; width: auto; height: 22px; top: auto; bottom: auto; background: repeating-linear-gradient(90deg, transparent 0 10px, var(--bn-cream) 10px 22px, transparent 22px 36px) 0 50% / 100% 11px no-repeat; }
@@ -408,7 +414,6 @@ body[data-page="home"] { background: var(--c-surface, #fff); }
 @media (max-width: 560px) {
   .home .bn-kicker { font-size: 52px; }
   .home .bn-tagline { margin-left: 18%; font-size: 26px; }
-  .home .bn-snaps { height: 250px; }
   .home .bn-ribbon { font-size: 18px; line-height: 26px; }
   .home .bn-text { font-size: 15px; letter-spacing: .03em; }
 }
