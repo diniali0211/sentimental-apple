@@ -549,3 +549,12 @@ section { padding: clamp(3rem, 7vw, 5.5rem) 0; }
   .admin-row--post { grid-template-columns: 56px 1fr; } .admin-actions { grid-column: 1 / -1; justify-content: start; }
   .admin-thumb { width: 56px; height: 56px; }
 }
+
+/* fluffy pink cursor (homepage) */
+.has-fluffy, .has-fluffy * { cursor: none !important; }
+.has-fluffy input, .has-fluffy textarea { cursor: text !important; }
+.fluffy-cursor { position: fixed; left: 0; top: 0; z-index: 10000; width: 40px; height: auto; pointer-events: none; transform-origin: 4px 2px; transition: opacity .2s; will-change: transform; }
+.fluffy-cursor { scale: 1; rotate: 0deg; transition: scale .25s cubic-bezier(.3,1.6,.5,1), rotate .25s cubic-bezier(.3,1.6,.5,1), opacity .2s; }
+.fluffy-cursor.is-hover { scale: 1.2; rotate: -10deg; }
+.fluffy-cursor.is-down { scale: .82; }
+.fluffy-cursor.is-hidden { opacity: 0; }

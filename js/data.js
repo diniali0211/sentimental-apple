@@ -115,7 +115,8 @@ window.SITE = {
   // ---------- HOMEPAGE ----------
   home: {
     // The top of the homepage (the welcome banner with the pink cart)
-    kicker: "new: the autumn sticker drop",   // small pill above "welcome to" (leave "" for none)
+    kicker: "new: the autumn sticker drop",   // middle of the thin line under the awning (leave "" for none)
+    issue: ["The autumn issue", "Stationery, made by hand"],  // left and right of that line
     hello: "welcome to",
     tagline: "make room for making",
     ribbon: "COOL. CHIC. WHIMSICAL.",         // scrolls along the red ribbons

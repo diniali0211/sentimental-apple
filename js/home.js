@@ -89,9 +89,13 @@
       const kicker = mine ? `${mine.emoji} picked for your ${mine.name.toLowerCase()} era` : H.kicker;
       $("[data-kicker]").textContent = kicker || "";
       $("[data-kicker]").hidden = !kicker;
-      $("[data-hello]").textContent = H.hello || "";
+      
       $("[data-tagline]").textContent = H.tagline || "";
-      const run = `<span>${esc(H.ribbon || "")} ✦ </span>`.repeat(10);
+      $("[data-issue-l]").textContent = (H.issue || [])[0] || "";
+      $("[data-issue-r]").textContent = (H.issue || [])[1] || "";
+      // ribbon words, the last one in pink italics: COOL. CHIC. WHIMSICAL.
+      const words = (H.ribbon || "").trim().split(/\s+/);
+      const run = `<span>${words.map((w, k) => k === words.length - 1 ? `<em>${esc(w)}</em>` : esc(w)).join(" ")}</span>`.repeat(10);
       $$("[data-ribbon]").forEach((r) => { r.innerHTML = `<div class="bn-ribbon__run">${run}${run}</div>`; });
 
 
@@ -127,7 +131,7 @@
           const words = ST.words.trim().split(/\s+/), half = Math.ceil(words.length / 2);
           box.href = ST.link || box.href;
           box.setAttribute("aria-label", `${ST.words}. ${ST.note || ""}`);
-          box.innerHTML = `<span class="hm-stitch__hoop">
+          box.innerHTML = `<span class="hm-stitch__me" data-me aria-hidden="true"></span><span class="hm-stitch__hoop">
               <span class="hm-stitch__one">${sew(ST.words)}</span>
               <span class="hm-stitch__two">${sew(words.slice(0, half).join(" "))}${sew(words.slice(half).join(" "))}</span>
             </span>
@@ -441,8 +445,8 @@
       paint();
 
       /* ---------- hero stickers: peel them off and stick them anywhere ---------- */
+      const hero = $(".hm-hero");
       {
-        const hero = $(".hm-hero");
         $$(".hm-peek", hero).forEach((el) => { el.tabIndex = 0; });
         makeDraggable(hero, ".hm-peek");
         hero.addEventListener("pointerup", () => $$(".hm-peek", hero).forEach((el) => {
@@ -452,6 +456,148 @@
         }));
         hero.addEventListener("pointerdown", (e) => { const el = e.target.closest(".hm-peek"); if (el) el.classList.add("was-dragged"); });
       }
+
+      /* ---------- the claw machine: move the claw, grab a capsule, win a sticker (just for fun) ---------- */
+      {
+        const box = $("[data-claw]"), svg = $(".hm-claw", box);
+        const rig = $(".cm-rig", svg), cable = $(".cm-cable", svg), claw = $(".cm-claw", svg);
+        const pl = $(".cm-pl", svg), pr = $(".cm-pr", svg), stick = $(".cm-stick", svg), flap = $(".cm-flap", svg);
+        const caps = $$(".cm-cap", svg);
+        const REST = 118, MINX = 96, MAXX = 336, CHUTE = 324;
+        const st = { x: 214, h: REST, open: 0, busy: false, aim: null };
+        const ease = (t) => (t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+        const tween = (ms, fn) => new Promise((done) => {
+          ms = reduceMotion ? ms * .3 : ms; const t0 = performance.now();
+          const step = (now) => { const t = Math.min(1, (now - t0) / ms); fn(ease(t)); t < 1 ? requestAnimationFrame(step) : done(); };
+          requestAnimationFrame(step);
+        });
+        let held = null; // { el, x, y } the capsule in the claw
+        const draw = () => {
+          rig.setAttribute("transform", `translate(${(st.x - 214).toFixed(1)} 0)`);
+          cable.setAttribute("height", st.h.toFixed(1));
+          claw.setAttribute("transform", `translate(214 ${(st.h + 160).toFixed(1)})`);
+          pl.setAttribute("transform", `rotate(${(-st.open * 22).toFixed(1)} -12 8)`);
+          pr.setAttribute("transform", `rotate(${(st.open * 22).toFixed(1)} 12 8)`);
+          if (held) held.el.setAttribute("transform", `translate(${(st.x - held.x).toFixed(1)} ${(st.h + 160 + 50 - held.y).toFixed(1)})`);
+        };
+        const go = (key, to, ms) => { const from = st[key]; return tween(ms, (t) => { st[key] = from + (to - from) * t; draw(); }); };
+        const tilt = (dir) => { stick.setAttribute("transform", `rotate(${dir * 14} 120 516)`); clearTimeout(tilt.t); tilt.t = setTimeout(() => stick.removeAttribute("transform"), 280); };
+        const slide = async (to) => { to = Math.max(MINX, Math.min(MAXX, to)); tilt(Math.sign(to - st.x)); await go("x", to, Math.min(700, 120 + Math.abs(to - st.x) * 3)); };
+        async function move(dir) { if (st.busy) return; st.busy = true; await slide(st.x + dir * 40); st.busy = false; }
+
+        // the mouse steers the claw across the glass
+        const toSvgX = (clientX) => { const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal; return vb.x + (clientX - r.left) / r.width * vb.width; };
+        svg.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") st.aim = Math.max(MINX, Math.min(MAXX, toSvgX(e.clientX))); });
+        svg.addEventListener("pointerleave", () => { st.aim = null; });
+        (function follow() { if (!st.busy && st.aim !== null && Math.abs(st.aim - st.x) > .5) { st.x += (st.aim - st.x) * .12; draw(); } requestAnimationFrame(follow); })();
+        svg.addEventListener("click", (e) => { const y = (e.clientY - svg.getBoundingClientRect().top) / svg.getBoundingClientRect().height; if (y < .68) grab(); });
+
+        async function grab() {
+          if (st.busy) return; st.busy = true; st.aim = null; svg.classList.add("is-playing");
+          await go("open", 1, 260);
+          const left = caps.filter((c) => !c.classList.contains("is-won"));
+          const under = left.filter((c) => Math.abs(+c.dataset.x - st.x) < +c.dataset.r + 12).sort((a, b) => a.dataset.y - b.dataset.y)[0];
+          const depth = under ? Math.min(241, +under.dataset.y - +under.dataset.r * .3 - 214) : 241;
+          await go("h", depth, 760);
+          await go("open", 0, 240);
+          const win = under && Math.random() < .8;
+          if (win) held = { el: under, x: st.x, y: st.h + 160 + 50 };
+          await go("h", REST, 760);
+          if (win) {
+            await slide(CHUTE);
+            await go("open", 1, 220);
+            const el = held.el, y0 = st.h + 160 + 50 - held.y, x0 = st.x - held.x; held = null;
+            await tween(420, (t) => el.setAttribute("transform", `translate(${x0.toFixed(1)} ${(y0 + t * 120).toFixed(1)})`));
+            el.classList.add("is-won");
+            flap.classList.add("is-lit"); setTimeout(() => flap.classList.remove("is-lit"), 1400);
+            await go("open", 0, 200);
+            reveal();
+          } else {
+            await go("open", 0.15, 120); await go("open", 0, 120);
+            toast(under ? "Ooh, it slipped! Try again ♡" : "Missed! Line the claw up over a capsule", "heart", "pink");
+          }
+          svg.classList.remove("is-playing"); st.busy = false;
+          if (caps.filter((c) => !c.classList.contains("is-won")).length < 4) refill();
+        }
+        function refill() { // won capsules drop back in from the top
+          const back = caps.filter((c) => c.classList.contains("is-won"));
+          back.forEach((c) => { c.classList.remove("is-won"); c.setAttribute("transform", "translate(0 -320)"); });
+          tween(800, (t) => back.forEach((c) => c.setAttribute("transform", `translate(0 ${(-320 * (1 - t)).toFixed(1)})`))).then(() => back.forEach((c) => c.removeAttribute("transform")));
+        }
+
+        // the prize: a sticker that was dropped in, or a random one
+        const PRIZES = [["leopard-burst", "leopard burst star"], ["pink-glitter", "pink glitter star"], ["cocoa-leopard", "cocoa leopard star"], ["silver-pink", "silver sparkle star"], ["snow-leopard", "snow leopard star"], ["pink-leopard", "pink leopard star"]];
+        const card = $("[data-prize]");
+        function reveal() {
+          const inside = $$(".hm-peek.in-machine", hero);
+          let pick;
+          if (inside.length) { const s = inside[0]; pick = PRIZES.find((p) => p[0] === s.dataset.star) || PRIZES[0]; s.classList.remove("in-machine"); s.style.left = s.style.top = s.style.rotate = s.style.zIndex = ""; }
+          else pick = PRIZES[Math.floor(Math.random() * PRIZES.length)];
+          $("[data-prize-art]").innerHTML = `<img src="images/deco/stars/${pick[0]}.svg" alt="">`;
+          $("[data-prize-title]").textContent = `You won a ${pick[1]} sticker!`;
+          card.hidden = false; requestAnimationFrame(() => card.classList.add("is-open"));
+          $("[data-prize-close]").focus();
+        }
+        $("[data-prize-close]").addEventListener("click", () => { card.classList.remove("is-open"); setTimeout(() => (card.hidden = true), 250); box.focus(); });
+
+        $$("[data-claw-move]").forEach((b) => b.addEventListener("click", () => move(+b.dataset.clawMove)));
+        $("[data-claw-grab]").addEventListener("click", grab);
+        box.addEventListener("keydown", (e) => {
+          if (e.target !== box) return;
+          if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); move(e.key === "ArrowLeft" ? -1 : 1); }
+          if (e.key === "Enter" || e.key === " " || e.key === "ArrowDown") { e.preventDefault(); grab(); }
+        });
+        draw();
+
+        // drop a sticker on the glass and it tumbles into the pile (win it back with the claw)
+        hero.addEventListener("pointerup", () => requestAnimationFrame(() => $$(".hm-peek.stuck", hero).forEach((el) => {
+          if (el.classList.contains("in-machine")) return;
+          const g = svg.getBoundingClientRect(), r = el.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+          const gx = (r.left + r.width / 2 - g.left) / g.width * vb.width + vb.x, gy = (r.top + r.height / 2 - g.top) / g.height * vb.height + vb.y;
+          if (gx < 70 || gx > 370 || gy < 134 || gy > 470) return;
+          el.classList.add("in-machine");
+          const pile = (g.top + (420 - vb.y) / vb.height * g.height) - (r.top + r.height / 2);
+          const t0 = parseFloat(el.style.top) || el.offsetTop;
+          tween(520, (t) => { el.style.top = (t0 + pile * t) + "px"; });
+          toast("Dropped in! Grab it back with the claw", "heart", "pink");
+        })));
+      }
+
+      /* ---------- the "me time" cross-stitch sews itself in next to the stitched words ---------- */
+      {
+        const slot = $("[data-me]");
+        if (slot) fetch("images/deco/me-time-stitch.svg").then((r) => r.text()).then((txt) => {
+          slot.innerHTML = txt.replace(/id="([^"]+)"/g, 'id="mt-$1"').replace(/url\(#([^)]+)\)/g, "url(#mt-$1)");
+          const stitches = $$("[filter='url(#mt-thread)'] path", slot);
+          stitches.forEach((p, i) => p.style.setProperty("--d", `${Math.round(i * 4)}ms`));
+          const box = slot.closest("[data-stitch]");
+          const sew = () => slot.classList.add("is-sewn");
+          if (box.classList.contains("is-sewn") || reduceMotion) sew();
+          else new MutationObserver((m, o) => { if (box.classList.contains("is-sewn")) { sew(); o.disconnect(); } }).observe(box, { attributes: true });
+        }).catch(() => slot.remove());
+      }
+
+      /* ---------- the fluffy pink cursor (homepage, mouse only) ---------- */
+      if (matchMedia("(pointer: fine)").matches) {
+        const fur = document.createElement("img");
+        fur.src = "images/deco/fluffy-cursor.png"; fur.alt = ""; fur.className = "fluffy-cursor"; fur.setAttribute("aria-hidden", "true");
+        document.body.appendChild(fur); document.documentElement.classList.add("has-fluffy");
+        const HOVER = "a, button, [data-claw], .hm-peek, [role=button], label, summary, select";
+        addEventListener("pointermove", (e) => {
+          if (e.pointerType !== "mouse") return;
+          fur.style.transform = `translate3d(${e.clientX - 4}px, ${e.clientY - 2}px, 0)`;
+          const typing = e.target.closest && e.target.closest("input, textarea");
+          fur.classList.toggle("is-hidden", !!typing);
+          fur.classList.toggle("is-hover", !!(e.target.closest && e.target.closest(HOVER)));
+        }, { passive: true });
+        addEventListener("pointerdown", () => fur.classList.add("is-down"));
+        addEventListener("pointerup", () => fur.classList.remove("is-down"));
+        document.addEventListener("mouseleave", () => fur.classList.add("is-hidden"));
+        document.addEventListener("mouseenter", () => fur.classList.remove("is-hidden"));
+      }
+
+      /* ---------- one entrance for the top of the page ---------- */
+      requestAnimationFrame(() => hero.classList.add("is-in"));
 
       /* ---------- sparkle trail behind the mouse ---------- */
       let last = 0;

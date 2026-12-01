@@ -39,36 +39,119 @@ body[data-page="home"] { background: var(--c-surface, #fff); }
 .home .hm-more { font: 600 15px var(--f-body, "Hanken Grotesk"); text-decoration: none; border-bottom: 2px solid var(--pink); padding-bottom: 2px; }
 
 /* 1. hero */
-.home .hm-hero { --bn-cream: #fcf9e0; --bn-wine: #8e1b2a; position: relative; overflow: hidden; background: var(--bn-cream); }
-.home .hm-hero > .bn-stripes { position: relative; height: 64px; }
-.home .hm-hero__in { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding-block: 34px 56px; }
+/* option B: magazine cover. Ivory page, navy ribbon, thin scalloped awning, issue line, big logo, cart in a teal arch */
+.home .hm-hero { --hm-paper: #f3e6d8; --hm-ink: var(--plum); position: relative; overflow: hidden; border-bottom: 1px solid var(--hm-ink);
+  background: #d9809e url(../images/deco/tiles-glam.svg) 0 0 / 460px auto repeat; }
+/* the pink mosaic tiles are the backdrop; a soft glow keeps the words easy to read */
+.home .hm-hero__in { position: relative; }
+.home .hm-hero__in::before { content: ""; position: absolute; inset: -40px -10vw; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 40% 60% at 22% 55%, rgba(255,246,250,.55), transparent 70%), radial-gradient(ellipse 70% 80% at 50% 40%, rgba(255,255,255,.18), transparent 70%); }
+.home .hm-issue { background: color-mix(in srgb, var(--hm-paper) 88%, transparent); }
+.home .hm-hello-3d { filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 3px 6px rgba(90,20,50,.3)); }
+.home .hm-tagline span:last-child { background: var(--hm-paper); padding: 4px 16px 6px; border-radius: 999px; box-shadow: 0 6px 14px -8px rgba(90,20,50,.5); }
+.home .hm-tagline .hm-rule { height: 2px; }
+.home .hm-link { background: var(--hm-paper); padding: 14px 24px; border-radius: 2px; text-decoration: none; border: 1.5px solid var(--hm-ink); }
+.home .hm-hero .hm-ribbon { background: var(--hm-ink); color: var(--hm-paper); border: 0; font: 17px/34px "Instrument Serif", var(--f-accent, "Bodoni Moda"), serif; letter-spacing: .28em; text-transform: uppercase; }
+.home .hm-hero .hm-ribbon span { margin-right: 3.2em; }
+.home .hm-hero .hm-ribbon em { color: var(--pink); }
+.home .hm-awn { height: 30px; border-top: 1px solid var(--hm-ink);
+  background: radial-gradient(circle at 50% 0, transparent 0 9px, var(--hm-paper) 9.5px) 0 100% / 20px 10px repeat-x,
+    repeating-linear-gradient(90deg, var(--teal) 0 10px, var(--hm-paper) 10px 20px, var(--pink) 20px 30px, var(--hm-paper) 30px 40px, var(--hm-ink) 40px 50px, var(--hm-paper) 50px 60px); }
+.home .hm-issue { border-bottom: 1px solid color-mix(in srgb, var(--hm-ink) 25%, transparent); }
+.home .hm-issue .hm-wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 12px; font: 600 11px/1.3 var(--f-body, "Hanken Grotesk"); letter-spacing: .24em; text-transform: uppercase; color: var(--hm-ink); }
+.home .hm-issue .kicker { margin: 0; padding: 0; background: none; border-radius: 0; font: inherit; color: var(--rose); }
+.home .hm-hero__in { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 48px; align-items: center; padding-block: 30px 104px; }
+.home .hm-hero__copy { position: relative; padding-top: 96px; }
+.home .hm-hello { position: absolute; left: 0; top: -14px; z-index: 1; width: min(640px, 100%); margin: 0; rotate: -3deg; }
 .home .hm-hero__logo { margin: 0; }
-.home .hm-hero .bn-kicker { margin-top: 4px; }
-.home .hm-hero .hm-ctas { margin-top: 26px; }
+/* "WELCOME TO" in puffy 3D letters, each a different texture; they bounce in one by one */
+.home .hm-hello-3d { display: block; width: 100%; height: auto; overflow: visible; }
+.home .hm-hello-3d .wl-l { transform-box: fill-box; }
+.home .hm-hello-3d .wl-l > g { transform-box: fill-box; transform-origin: 50% 100%; animation: wl-in .6s cubic-bezier(.3,1.7,.5,1) both; animation-delay: calc(var(--i) * 70ms + .1s); transition: transform .3s cubic-bezier(.3,1.7,.5,1); }
+.home .hm-hello-3d .wl-l:hover > g { transform: translateY(-8px) scale(1.08); }
+@keyframes wl-in { from { transform: translateY(-40px) scale(.6); opacity: 0; } }
+.home .hm-hero__logo img { display: block; width: min(400px, 68%); height: auto; margin: 14px 0 0 clamp(14px, 3vw, 40px); filter: drop-shadow(0 14px 16px rgba(46,36,96,.16)); transition: rotate .4s cubic-bezier(.3,1.6,.5,1); }
+.home .hm-hero__logo img:hover { rotate: -2deg; }
+.home .hm-tagline { display: flex; align-items: center; gap: 18px; margin: 14px 0 0 clamp(14px, 3vw, 40px); font: italic 400 clamp(26px, 2.4vw, 34px)/1.1 "Instrument Serif", var(--f-accent, "Bodoni Moda"), serif; color: var(--hm-ink); }
+.home .hm-rule { flex: none; width: 56px; height: 1px; background: var(--hm-ink); }
+.home .hm-hero .hm-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 26px; margin: 30px 0 0 clamp(14px, 3vw, 40px); }
+.home .hm-btn { background: var(--hm-ink); color: var(--hm-paper); text-decoration: none; font: 600 14px var(--f-body, "Hanken Grotesk"); padding: 16px 32px; border-radius: 2px; transition: background .2s, transform .2s; }
+.home .hm-btn:hover { background: var(--rose); transform: translateY(-2px); }
+.home .hm-link { color: var(--hm-ink); font: 600 14px var(--f-body, "Hanken Grotesk"); text-underline-offset: 6px; }
+.home .hm-link:hover { color: var(--rose); }
 .home .kicker { display: inline-block; background: var(--c-surface, #fff); color: var(--rose); font: 600 14px var(--f-body, "Hanken Grotesk"); padding: 6px 14px; border-radius: 999px; margin-bottom: 18px; }
 .home .hm-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
-.home .hm-hero__pic { position: relative; aspect-ratio: 6 / 5; }
-.home .hm-cart { position: absolute; left: 4%; top: 10%; width: 88%; filter: drop-shadow(0 22px 22px rgba(46,36,96,.22)); }
+.home .hm-hero__pic { position: relative; aspect-ratio: 5 / 6; max-height: 600px; margin-inline: auto; width: 100%; }
+.home .hm-collage { position: absolute; inset: -2% -6% 0 -6%; width: 112%; height: auto; pointer-events: none; }
+.home .hm-arch { position: absolute; left: 6%; right: 6%; top: 3%; bottom: 7%; border-radius: 999px 999px 0 0; background: var(--teal) repeating-linear-gradient(90deg, rgba(255,255,255,.14) 0 2px, transparent 2px 22px); }
+.home .hm-arch-line { position: absolute; left: 3%; right: 3%; top: 0; bottom: 4%; border-radius: 999px 999px 0 0; border: 1px solid var(--hm-ink); pointer-events: none; }
+/* the claw machine sits in the arch */
+.home .hm-machine { position: absolute; left: 54%; bottom: 7%; width: 62%; translate: -50% 0; outline: none; border-radius: 18px; }
+.home .hm-machine:focus-visible { box-shadow: 0 0 0 3px var(--hm-paper), 0 0 0 6px var(--rose); }
+.home .hm-claw { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 18px 18px rgba(46,36,96,.25)); cursor: pointer; }
+.home .cm-cap.is-won { display: none; }
+.home .hm-claw.is-playing .cm-light { animation: cm-blink .5s steps(2) infinite; }
+.home .hm-claw.is-playing .cm-light:nth-child(2) { animation-delay: .17s; } .home .hm-claw.is-playing .cm-light:nth-child(3) { animation-delay: .34s; }
+@keyframes cm-blink { 50% { opacity: .35; } }
+.home .cm-flap { transition: fill .3s; } .home .cm-flap.is-lit { fill: #fff3a8; }
+.home .cm-stick { transition: transform .2s; }
+.home .cm-controls { position: absolute; left: 0; right: 0; bottom: -64px; display: flex; justify-content: center; gap: 12px; }
+.home .cm-btn { min-width: 48px; height: 48px; display: inline-grid; place-items: center; padding: 0 14px; border-radius: 999px; border: 2px solid var(--hm-ink); background: var(--hm-paper); color: var(--hm-ink); font: 700 15px var(--f-body, "Hanken Grotesk"); cursor: pointer; transition: transform .15s, background .2s; }
+.home .cm-btn svg { width: 20px; height: 20px; }
+.home .cm-btn:hover { background: var(--blush, #fcd6e7); }
+.home .cm-btn:active { transform: scale(.92); }
+.home .cm-btn--grab { background: var(--rose); color: #fff; border-color: var(--rose); padding: 0 26px; letter-spacing: .04em; }
+.home .cm-btn--grab:hover { background: var(--hm-ink); border-color: var(--hm-ink); }
+.home .cm-prize { position: absolute; left: 50%; top: 22%; z-index: 20; width: min(270px, 80%); translate: -50% 0; padding: 22px 20px 20px; text-align: center; background: var(--hm-paper); border: 2px solid var(--hm-ink); border-radius: 22px; box-shadow: 0 24px 40px -18px rgba(46,36,96,.55);
+  opacity: 0; scale: .7; transition: opacity .25s, scale .45s cubic-bezier(.3,1.6,.5,1); }
+.home .cm-prize.is-open { opacity: 1; scale: 1; }
+.home .cm-prize__art img, .home .cm-prize__art svg { width: 96px; height: 96px; animation: floaty 3s ease-in-out infinite; }
+.home .cm-prize__title { margin: 6px 0 2px; font: italic 400 26px/1.1 "Instrument Serif", var(--f-accent, "Bodoni Moda"), serif; color: var(--hm-ink); }
+.home .cm-prize__note { margin: 0 0 14px; font: 13px/1.4 var(--f-body, "Hanken Grotesk"); color: var(--hm-ink); }
+.home .hm-peek.in-machine { scale: .8; animation: none; }
+
+/* the "Sa" patch, ironed onto the corner of the arch */
+.home .hm-patch { position: absolute; left: -7%; bottom: 1%; z-index: 4; width: 24%; height: auto; rotate: -9deg; filter: drop-shadow(0 10px 10px rgba(46,36,96,.2)); transition: rotate .45s cubic-bezier(.3,1.6,.5,1), scale .45s cubic-bezier(.3,1.6,.5,1); }
+.home .hm-patch:hover { rotate: 4deg; scale: 1.08; }
+
+/* the button garland hangs from the awning on wide screens */
+.home .hm-garland { position: absolute; right: max(1.5vw, calc((100vw - 1380px) / 2)); top: 30px; z-index: 2; width: 104px; height: auto; transform-origin: 50% 0; animation: hm-in-garland 1.1s cubic-bezier(.2,1.4,.4,1) .35s both, hm-sway 6s ease-in-out 1.5s infinite; pointer-events: auto; }
+.home .hm-garland:hover { animation-duration: 1.1s, 1.4s; }
+@keyframes hm-sway { 0%, 100% { rotate: -2.5deg; } 50% { rotate: 2.5deg; } }
+@media (max-width: 1279px) { .home .hm-garland { display: none; } }
+
+/* one entrance for the top of the page (plays as soon as the page loads) */
+.home .hm-collage { animation: hm-in-collage .9s cubic-bezier(.2,1.3,.4,1) both; }
+.home .hm-machine { animation: hm-in-machine .9s cubic-bezier(.2,1.3,.4,1) .15s both; }
+.home .hm-hero .hm-patch { animation: hm-in-patch .5s cubic-bezier(.3,1.6,.5,1) .7s both; }
+.home .hm-hero__logo img { animation: hm-in-logo .7s ease both; }
+@keyframes hm-in-collage { from { rotate: -6deg; opacity: 0; } }
+@keyframes hm-in-machine { from { translate: -50% 40px; opacity: 0; } }
+@keyframes hm-in-patch { from { scale: 1.6; opacity: 0; rotate: -30deg; } }
+@keyframes hm-in-logo { from { opacity: 0; translate: 0 16px; } }
+@keyframes hm-in-garland { from { translate: 0 -110%; } }
+.home .hm-hero__logo img { transition: rotate .4s cubic-bezier(.3,1.6,.5,1), opacity .7s ease, translate .7s ease; }
+
+
 /* stickers gently float, like they're popping out of the picture */
 .home .hm-peek { filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 14px 12px rgba(46,36,96,.28)); animation: floaty 4s ease-in-out infinite; }
 .home .hm-peek--2 { animation-delay: -1s; } .home .hm-peek--3 { animation-delay: -2s; } .home .hm-peek--4 { animation-delay: -.5s; } .home .hm-peek--5 { animation-delay: -3s; }
 .home .hm-peek.was-dragged, .home .hm-peek.is-dragging { animation: none; }
 @keyframes floaty { 50% { translate: 0 -10px; } }
-.home .hm-spark { position: absolute; width: 30px; opacity: .9; color: var(--pink); animation: twinkle 2.6s ease-in-out infinite; pointer-events: none; }
-.home .hm-spark--1 { left: 4%; top: 8%; } .home .hm-spark--2 { right: 6%; top: 46%; width: 22px; animation-delay: .8s; } .home .hm-spark--3 { left: 46%; top: 2%; width: 18px; animation-delay: 1.5s; }
-@keyframes twinkle { 50% { scale: .6; opacity: .4; } }
 .home .hm-peek { position: absolute; width: 96px; z-index: 3; cursor: grab; touch-action: none; transition: scale .15s, filter .15s; }
 .home .hm-peek:hover { scale: 1.06; }
 .home .hm-peek.is-dragging { cursor: grabbing; scale: 1.18; rotate: 0deg !important; z-index: 10;
   filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 18px 16px rgba(46,36,96,.35)); }
 .home .hm-peek.stuck { animation: stick .35s cubic-bezier(.3,1.6,.5,1); }
 @keyframes stick { 0% { scale: 1.18; } 60% { scale: .94; } 100% { scale: 1; } }
-.home .hm-peek-hint { position: absolute; left: 0; right: 0; bottom: -18px; text-align: center; font: 26px/1 var(--f-hand, "Reenie Beanie"), cursive; color: var(--plum); pointer-events: none; }
-.home .hm-peek--1 { left: 30%; top: 0; width: 92px; rotate: -12deg; }
-.home .hm-peek--2 { left: 54%; top: -4%; width: 84px; rotate: 10deg; }
-.home .hm-peek--3 { right: 2%; top: 10%; width: 82px; rotate: 8deg; }
-.home .hm-peek--4 { right: -2%; top: 62%; width: 100px; rotate: -6deg; }
-.home .hm-peek--5 { left: -2%; top: 58%; width: 84px; rotate: 12deg; }
+.home .hm-peek-hint { position: absolute; left: 0; right: 0; bottom: -18px; text-align: center; font: italic 17px/1.2 "Instrument Serif", var(--f-accent, "Bodoni Moda"), serif; color: var(--hm-ink); pointer-events: none; }
+.home .hm-peek--1 { left: -6%; top: 26%; width: 86px; rotate: -14deg; }
+.home .hm-peek--2 { left: 4%; top: 4%; width: 80px; rotate: 9deg; }
+.home .hm-peek--3 { right: -6%; top: 30%; width: 82px; rotate: 10deg; }
+.home .hm-peek--4 { right: -4%; top: 66%; width: 84px; rotate: 5deg; }
+.home .hm-peek--5 { left: -4%; top: 58%; width: 76px; rotate: -6deg; }
+.home .hm-peek--6 { right: 8%; top: -1%; width: 72px; rotate: -8deg; animation-delay: -1.6s; }
+.home img.hm-peek { height: auto; -webkit-user-drag: none; user-select: none; }
 
 /* 2. perks */
 .home .hm-perks { padding: 26px 0 10px; }
@@ -133,7 +216,6 @@ body[data-page="home"] { background: var(--c-surface, #fff); }
 .home .bn-ribbon { position: relative; z-index: 3; background: var(--bn-wine); color: #fff7f0; overflow: hidden; white-space: nowrap; font: 21px/30px var(--f-hand, "Reenie Beanie"), cursive; letter-spacing: .02em; border-block: 2px solid color-mix(in srgb, var(--bn-wine) 60%, #000); }
 .home .bn-ribbon__run { display: inline-block; animation: bn-marquee 38s linear infinite; }
 .home .bn-ribbon:last-child .bn-ribbon__run { animation-direction: reverse; }
-.home .hm-hero .bn-ribbon { font-size: 24px; letter-spacing: .12em; }
 @keyframes bn-marquee { to { transform: translateX(-50%); } }
 .home .bn-bow { position: absolute; width: 64px; height: 64px; color: var(--plum); transform-origin: 50% 40%; animation: bn-sway 3.6s ease-in-out infinite; }
 @keyframes bn-sway { 50% { transform: rotate(-9deg); } }
@@ -151,10 +233,18 @@ body[data-page="home"] { background: var(--c-surface, #fff); }
 .home .bn-small { margin: 0 0 10px; font: 400 18px/1 "Instrument Serif", serif; letter-spacing: .25em; text-transform: uppercase; }
 
 /* 1b. cross-stitch strip: aida cloth with stitched words, links to the guides */
-.home .hm-stitch { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 30px 24px 26px; text-decoration: none; color: var(--plum);
+.home .hm-stitch { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 30px 24px 26px; text-decoration: none; color: var(--plum);
   background-color: #fffdf3;
   background-image: linear-gradient(90deg, rgba(120,100,70,.07) 1px, transparent 1px), linear-gradient(rgba(120,100,70,.07) 1px, transparent 1px);
   background-size: 6px 6px; border-bottom: 2px dashed color-mix(in srgb, var(--rose) 45%, transparent); }
+.home .hm-stitch__me { position: absolute; left: max(28px, calc(50% - 700px)); top: 50%; width: 150px; translate: 0 -50%; rotate: -6deg; transition: rotate .5s cubic-bezier(.3,1.6,.5,1); }
+.home .hm-stitch:hover .hm-stitch__me { rotate: 3deg; }
+.home .hm-stitch__me svg { display: block; width: 100%; height: auto; }
+.home .hm-stitch__me [filter] path { opacity: 0; transition: opacity .25s ease var(--d); }
+.home .hm-stitch__me.is-sewn [filter] path { opacity: 1; }
+@media (max-width: 1400px) { .home .hm-stitch__me { width: 120px; left: 18px; } }
+@media (max-width: 1100px) { .home .hm-stitch__me { display: none; } }
+@media (max-width: 760px) { .home .hm-stitch__me { display: none; } }
 .home .hm-stitch__hoop { position: relative; display: block; width: min(1060px, 100%); padding: 18px 26px; border-radius: 14px;
   box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--plum) 10%, transparent); transition: transform .35s cubic-bezier(.3,1.5,.5,1); }
 .home .hm-stitch__hoop::before { content: ""; position: absolute; inset: 7px; border-radius: 9px; border: 2px dashed var(--teal); pointer-events: none; }
@@ -177,14 +267,6 @@ body[data-page="home"] { background: var(--c-surface, #fff); }
   .home .hm-stitch__hoop { padding: 16px 18px; }
   .home .hm-stitch__note { font-size: 26px; }
 }
-
-/* welcome words, used at the top of the homepage */
-.home .bn-kicker { margin: 0; font: 400 clamp(48px, 5vw, 70px)/.9 var(--f-hand, "Reenie Beanie"), cursive; color: var(--plum); }
-.home .bn-kicker .bn-spark { color: var(--rose); }
-.home .bn-logo { display: block; width: min(340px, 72%); height: auto; margin: -2px 0 0 clamp(20px, 5vw, 80px); filter: drop-shadow(0 8px 10px rgba(46,36,96,.18)); animation: bn-bob 5s ease-in-out infinite; transition: transform .3s; }
-.home .bn-logo:hover { transform: rotate(-3deg) scale(1.04); animation-play-state: paused; }
-@keyframes bn-bob { 50% { translate: 0 -8px; } }
-.home .bn-tagline { margin: 4px 0 0 clamp(80px, 12vw, 200px); font: 400 clamp(26px, 2.6vw, 36px)/1 var(--f-hand, "Reenie Beanie"), cursive; color: var(--plum); }
 
 /* 2. sale */
 .home .bn--sale { background: transparent; }
@@ -360,10 +442,14 @@ body[data-page="home"] { background: var(--c-surface, #fff); }
 @media (max-width: 899px) {
   .home .hm-sec { padding: 50px 0; }
   .home .hm-head h2, .home .cam-copy h2 { font-size: 26px; }
-  .home .hm-hero__in { grid-template-columns: 1fr; gap: 34px; padding-block: 24px 50px; }
-  .home .hm-hero > .bn-stripes { height: 40px; }
+  .home .hm-hero__in { grid-template-columns: 1fr; gap: 30px; padding-block: 20px 40px; }
+  .home .hm-issue .hm-wrap { justify-content: center; } .home .hm-issue [data-issue-l], .home .hm-issue [data-issue-r] { display: none; }
+  .home .hm-hero__pic { width: min(420px, 100%); margin-bottom: 70px; }
+  .home .hm-patch { width: 26%; left: -3%; }
+  .home .hm-peek-hint { display: none; }
+  .home .cm-controls { bottom: -58px; }
   .home .hm-peek { width: 64px !important; }
-  .home .hm-peek-hint { font-size: 22px; bottom: -40px; }
+  .home .hm-peek-hint { position: absolute; left: 0; right: 0; bottom: -18px; text-align: center; font: italic 17px/1.2 "Instrument Serif", var(--f-accent, "Bodoni Moda"), serif; color: var(--hm-ink); pointer-events: none; }
   .home .hm-hero__pic { margin-bottom: 36px; }
   .home .hm-perks .hm-wrap { grid-template-columns: 1fr 1fr; }
   .home .perk img { width: 44px; height: 44px; }
@@ -396,8 +482,6 @@ body[data-page="home"] { background: var(--c-surface, #fff); }
 /* banners on tablets and phones */
 @media (max-width: 899px) {
   .home .hm-banners { --bn-h: auto; }
-  .home .bn-logo { margin-left: 8%; width: 76%; }
-  .home .bn-tagline { margin-left: 26%; }
   .home .bn-sale { flex-direction: column; justify-content: center; padding-block: 34px; }
   .home .bn-film { position: relative; left: auto; top: auto; bottom: auto; transform: rotate(-2deg); width: 100%; height: 190px; padding: 22px 0; margin-bottom: 30px; }
   .home .bn-film::before, .home .bn-film::after { left: 0; right: 0; width: auto; height: 22px; top: auto; bottom: auto; background: repeating-linear-gradient(90deg, transparent 0 10px, var(--bn-cream) 10px 22px, transparent 22px 36px) 0 50% / 100% 11px no-repeat; }
@@ -412,8 +496,6 @@ body[data-page="home"] { background: var(--c-surface, #fff); }
   .home .bn-card--split { grid-template-columns: 1fr; gap: 26px; }
 }
 @media (max-width: 560px) {
-  .home .bn-kicker { font-size: 52px; }
-  .home .bn-tagline { margin-left: 18%; font-size: 26px; }
   .home .bn-ribbon { font-size: 18px; line-height: 26px; }
   .home .bn-text { font-size: 15px; letter-spacing: .03em; }
 }
