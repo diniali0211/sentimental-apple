@@ -577,25 +577,6 @@
         }).catch(() => slot.remove());
       }
 
-      /* ---------- the fluffy pink cursor (homepage, mouse only) ---------- */
-      if (matchMedia("(pointer: fine)").matches) {
-        const fur = document.createElement("img");
-        fur.src = "images/deco/fluffy-cursor.png"; fur.alt = ""; fur.className = "fluffy-cursor"; fur.setAttribute("aria-hidden", "true");
-        document.body.appendChild(fur); document.documentElement.classList.add("has-fluffy");
-        const HOVER = "a, button, [data-claw], .hm-peek, [role=button], label, summary, select";
-        addEventListener("pointermove", (e) => {
-          if (e.pointerType !== "mouse") return;
-          fur.style.transform = `translate3d(${e.clientX - 4}px, ${e.clientY - 2}px, 0)`;
-          const typing = e.target.closest && e.target.closest("input, textarea");
-          fur.classList.toggle("is-hidden", !!typing);
-          fur.classList.toggle("is-hover", !!(e.target.closest && e.target.closest(HOVER)));
-        }, { passive: true });
-        addEventListener("pointerdown", () => fur.classList.add("is-down"));
-        addEventListener("pointerup", () => fur.classList.remove("is-down"));
-        document.addEventListener("mouseleave", () => fur.classList.add("is-hidden"));
-        document.addEventListener("mouseenter", () => fur.classList.remove("is-hidden"));
-      }
-
       /* ---------- one entrance for the top of the page ---------- */
       requestAnimationFrame(() => hero.classList.add("is-in"));
 
