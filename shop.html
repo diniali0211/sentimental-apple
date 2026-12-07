@@ -8,7 +8,7 @@
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@400;600;700;800;900&family=Shrikhand&family=Reenie+Beanie&family=Great+Vibes&family=Abril+Fatface&family=Hanken+Grotesk:wght@400;600;800&family=Bodoni+Moda:ital@1&family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Holtwood+One+SC&family=Bagel+Fat+One&family=Nunito:wght@400;600;700;800;900&family=Shrikhand&family=Reenie+Beanie&family=Great+Vibes&family=Abril+Fatface&family=Hanken+Grotesk:wght@400;600;800&family=Bodoni+Moda:ital@1&family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/shop.css">
   <link rel="stylesheet" href="css/themes.css">
@@ -20,7 +20,7 @@
     <div class="sp-wrap sp-hero__in">
       <div>
         <nav class="sp-crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="shop.html">Shop</a> / <span data-crumb></span></nav>
-        <h1 data-title>The whole shop</h1>
+        <h1 data-title data-patch>The whole shop</h1>
         <p data-intro></p>
       </div>
       <div class="sp-col" data-col hidden></div>
@@ -28,7 +28,10 @@
   </section>
 
   <div class="sp-wrap">
-    <div class="sp-cats" data-cats role="group" aria-label="Categories"></div>
+    <div class="sp-win">
+      <img class="sp-win__img" src="images/canva/pick-window.webp" alt="" width="937" height="487">
+      <div class="sp-cats" data-cats role="group" aria-label="Categories"></div>
+    </div>
 
     <div class="sp-bar">
       <span class="sp-count" data-count></span>
