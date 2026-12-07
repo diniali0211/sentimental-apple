@@ -1,0 +1,115 @@
+/* =========================================================
+   SENTIMENTAL APPLE — OUR VALUES (values.html)
+   A paper archive: papers on a desk scatter as you scroll,
+   then the archive cards slide in over a big script name.
+   ========================================================= */
+.vx { --cream: #f8f1e4; --ink: var(--c-ink, #2e2460); --pink: #f2a7bf; --rose: #d6457f; --blue: #c9dcef; --sage: #a9b98f; --olive: #8a9a5b;
+  color: var(--ink); background: var(--cream) radial-gradient(rgba(46,36,96,.06) 1.2px, transparent 1.5px) 0 0 / 20px 20px; overflow: clip; }
+.vx-hand { font: 400 30px/1 var(--f-hand, "Reenie Beanie"), cursive; margin: 0 0 8px; }
+
+/* ---------- 1. the desk ---------- */
+.vx-stage { position: relative; height: 175vh; }
+.vx-sticky { position: sticky; top: 0; height: 100vh; display: grid; place-items: center; overflow: hidden; }
+.vx-desk { position: relative; width: min(1100px, 92vw); aspect-ratio: 16 / 9.4; }
+.vx-desk > * { position: absolute; transform: translate(var(--fx, 0), var(--fy, 0)) rotate(calc(var(--r, 0deg) + var(--fr, 0deg))); will-change: transform; }
+/* the desk drops in as soon as the page opens */
+.vx-desk > * { animation: vx-drop .9s cubic-bezier(.2,1.3,.4,1) both; }
+.vx-desk > *:nth-child(2) { animation-delay: .08s; } .vx-desk > *:nth-child(3) { animation-delay: .16s; } .vx-desk > *:nth-child(4) { animation-delay: .24s; } .vx-desk > *:nth-child(5) { animation-delay: .36s; } .vx-desk > *:nth-child(n+6) { animation-delay: .5s; }
+@keyframes vx-drop { from { opacity: 0; translate: 0 40px; } }
+
+.vx-folder { inset: 8% 6% 6% 6%; --r: -1deg; background: var(--pink); border-radius: 10px 10px 14px 14px; box-shadow: 0 30px 50px -30px rgba(91,31,60,.6), inset 0 0 0 1px rgba(255,255,255,.35);
+  background-image: linear-gradient(rgba(255,255,255,.12), transparent 30%); }
+.vx-folder::before { content: ""; position: absolute; left: 0; top: -26px; width: 30%; height: 34px; background: var(--pink); border-radius: 10px 18px 0 0; }
+.vx-folder__tab { position: absolute; left: 4%; top: -20px; font: 700 12px var(--f-body, "Hanken Grotesk"); letter-spacing: .2em; text-transform: uppercase; color: #8a2a52; }
+
+.vx-blue { left: 12%; top: 18%; width: 26%; height: 70%; --r: -6deg; background: var(--blue); padding: 22px 20px; box-shadow: 0 14px 24px -14px rgba(46,36,96,.5); font: 15px/1.5 var(--f-body, "Hanken Grotesk"); overflow: hidden; }
+.vx-blue .vx-sign { font: 400 34px/1 var(--f-script, "Great Vibes"), cursive; color: var(--rose); margin-top: 10px; }
+.vx-sage { right: 9%; top: 46%; width: 15%; height: 30%; --r: 8deg; background: var(--sage); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; color: #3e4a2f; box-shadow: 0 14px 24px -14px rgba(46,36,96,.5);
+  background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.08) 0 2px, transparent 2px 7px); font: 700 11px var(--f-body, "Hanken Grotesk"); letter-spacing: .18em; text-transform: uppercase; }
+.vx-sage svg { width: 40%; align-self: flex-end; color: #f8f1e4; }
+
+.vx-card { left: 32%; top: 10%; width: 34%; height: 84%; --r: 2deg; background: #fdfaf2; padding: 26px 28px 20px 46px; box-shadow: 0 24px 34px -18px rgba(46,36,96,.55);
+  background-image: repeating-linear-gradient(transparent 0 27px, rgba(131,195,195,.45) 27px 28px); background-position: 0 70px; }
+.vx-holes { position: absolute; left: 14px; top: 30%; display: grid; gap: 120px; } .vx-holes i { width: 14px; height: 14px; border-radius: 50%; background: var(--pink); box-shadow: inset 0 2px 3px rgba(0,0,0,.25); }
+.vx-card__hi { margin: 0 0 16px; font: 800 13px/1.25 var(--f-body, "Hanken Grotesk"); letter-spacing: .16em; text-transform: uppercase; }
+.vx-form { margin: 0; display: grid; gap: 0; }
+.vx-form div { display: grid; grid-template-columns: 34% 1fr; align-items: end; border-top: 1px solid rgba(46,36,96,.25); padding: 5px 0 3px; }
+.vx-form dt { font: 700 9.5px var(--f-body, "Hanken Grotesk"); letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
+.vx-form dd { margin: 0; font: 400 24px/1 var(--f-hand, "Reenie Beanie"), cursive; color: #2c3e9e; }
+
+.vx-pol { right: 14%; top: 4%; width: 22%; --r: 7deg; margin: 0; background: #fff; padding: 10px 10px 34px; box-shadow: 0 20px 30px -16px rgba(46,36,96,.55); }
+.vx-pol img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; filter: grayscale(.9) contrast(1.05); }
+.vx-pol figcaption { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font: 22px var(--f-hand, "Reenie Beanie"), cursive; }
+.vx-clip { position: absolute; left: 44%; top: -22px; width: 26px; height: 62px; border: 3px solid #b8bdc8; border-radius: 13px; border-bottom-color: transparent; }
+.vx-clip::after { content: ""; position: absolute; left: 4px; top: 8px; width: 12px; height: 42px; border: 3px solid #d7dbe3; border-radius: 8px; border-bottom-color: transparent; }
+
+.vx-charm { width: 48px; height: 48px; cursor: pointer; background: center / contain no-repeat; filter: drop-shadow(0 6px 6px rgba(46,36,96,.3)); }
+.vx-charm--star1 { left: 5%; top: 10%; --r: -10deg; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.45' stop-color='%23a9b0bf'/%3E%3Cstop offset='.6' stop-color='%23f4f6fa'/%3E%3Cstop offset='1' stop-color='%23767e8e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M50 4l12 32 34 2-27 21 10 33-29-19-29 19 10-33L4 38l34-2z' fill='url(%23g)'/%3E%3C/svg%3E"); }
+.vx-charm--star2 { right: 3%; top: 26%; width: 40px; height: 40px; --r: 18deg; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.45' stop-color='%23a9b0bf'/%3E%3Cstop offset='.6' stop-color='%23f4f6fa'/%3E%3Cstop offset='1' stop-color='%23767e8e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M50 2c6 32 16 42 48 48-32 6-42 16-48 48-6-32-16-42-48-48 32-6 42-16 48-48z' fill='url(%23g)'/%3E%3C/svg%3E"); }
+.vx-charm--flower { left: 8%; bottom: 14%; width: 64px; height: 64px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23fff8f2' stroke='%23e7d6c4' stroke-width='2'%3E%3Cellipse cx='50' cy='24' rx='16' ry='22'/%3E%3Cellipse cx='76' cy='44' rx='16' ry='22' transform='rotate(72 76 44)'/%3E%3Cellipse cx='66' cy='75' rx='16' ry='22' transform='rotate(144 66 75)'/%3E%3Cellipse cx='34' cy='75' rx='16' ry='22' transform='rotate(216 34 75)'/%3E%3Cellipse cx='24' cy='44' rx='16' ry='22' transform='rotate(288 24 44)'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='12' fill='%23f6d8a8'/%3E%3C/svg%3E"); }
+.vx-charm.spin { animation: vx-spin .8s cubic-bezier(.3,1.4,.5,1); }
+@keyframes vx-spin { to { rotate: 360deg; } }
+.vx-tape { left: 46%; top: 6%; width: 110px; height: 30px; --r: -4deg; background: rgba(246,236,214,.8); box-shadow: 0 2px 4px rgba(0,0,0,.1); }
+.vx-desk > :hover:not(.vx-folder):not(.vx-tape) { z-index: 5; }
+.vx-card:hover, .vx-pol:hover, .vx-blue:hover, .vx-sage:hover { translate: 0 -8px; transition: translate .3s ease; }
+.vx-scroll { position: absolute; bottom: 4vh; left: 0; right: 0; text-align: center; margin: 0; font: 26px var(--f-hand, "Reenie Beanie"), cursive; transform: translate(var(--fx, 0), var(--fy, 0)); animation: vx-bob 2s ease-in-out infinite; }
+@keyframes vx-bob { 50% { translate: 0 6px; } }
+
+/* ---------- 2. the archive cards ---------- */
+.vx-spread { position: relative; margin-top: -78vh; padding: 0 0 4vh; z-index: 2; }
+.vx-cards { position: relative; z-index: 2; width: min(1140px, 92vw); margin-inline: auto; display: grid; grid-template-columns: 1.05fr 1fr .9fr; gap: 3vw; align-items: start; }
+.vx-c { padding: 30px 28px 34px; box-shadow: 0 30px 40px -24px rgba(46,36,96,.55); opacity: 0; translate: 0 120px; rotate: var(--r0, 0deg); transition: opacity .7s ease, translate 1s cubic-bezier(.2,1.2,.4,1), rotate 1s cubic-bezier(.2,1.2,.4,1); }
+.vx-c.is-in { opacity: 1; translate: 0 0; rotate: var(--r, 0deg); }
+.vx-c--pink { background: #c9708f; color: #fff7fb; --r0: -12deg; --r: -4deg; transition-delay: 0s; }
+.vx-c--blue { background: var(--blue); --r0: 10deg; --r: 1deg; margin-top: 40px; transition-delay: .12s; }
+.vx-c--sage { background: var(--sage); color: #27301c; --r0: 14deg; --r: 5deg; margin-top: 10px; transition-delay: .24s; }
+.vx-c h2 { margin: 0 0 18px; font: 800 15px/1.3 var(--f-body, "Hanken Grotesk"); letter-spacing: .14em; text-transform: uppercase; }
+.vx-words { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.vx-words li { display: grid; grid-template-columns: 64px 1fr; column-gap: 14px; align-items: center; background: rgba(255,255,255,.12); padding: 10px; border: 1px solid rgba(255,255,255,.35); }
+.vx-words__art { grid-row: span 2; display: grid; place-items: center; background: #fff7fb; aspect-ratio: 1; }
+.vx-words__art svg { width: 78%; height: 78%; }
+.vx-words b { font: 400 34px/1 var(--f-script, "Great Vibes"), cursive; }
+.vx-words li > span:last-child { font: 13px/1.45 var(--f-body, "Hanken Grotesk"); }
+.vx-script { margin: 0 0 18px; font: 400 clamp(40px, 4vw, 56px)/.95 var(--f-script, "Great Vibes"), cursive; color: var(--rose); }
+.vx-small { margin: 0 0 6px; font: 700 11px var(--f-body, "Hanken Grotesk"); letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+.vx-c--blue p:not(.vx-script):not(.vx-small) { font: 16px/1.6 var(--f-body, "Hanken Grotesk"); }
+.vx-stamp { display: inline-block; margin-top: 18px; padding: 12px 18px; border: 2px dashed var(--ink); color: var(--ink); font: 700 12px var(--f-body, "Hanken Grotesk"); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; transition: rotate .3s, background .2s; }
+.vx-stamp:hover { rotate: -3deg; background: #fff; }
+.vx-promises { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.vx-promises li { border-top: 1px solid rgba(39,48,28,.35); padding-top: 12px; }
+.vx-promises b { display: block; font: 400 30px/1 var(--f-script, "Great Vibes"), cursive; margin-bottom: 4px; }
+.vx-promises span { font: 14px/1.5 var(--f-body, "Hanken Grotesk"); }
+.vx-shop { display: inline-block; margin-top: 22px; padding: 13px 22px; background: #27301c; color: #f8f1e4; font: 700 13px var(--f-body, "Hanken Grotesk"); text-decoration: none; transition: background .2s; }
+.vx-shop:hover { background: var(--rose); }
+.vx-name { display: block; width: min(1300px, 100vw); margin: -60px auto 0; position: relative; z-index: 1; }
+.vx-name text { font: 400 170px var(--f-script, "Great Vibes"), cursive; fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-dasharray: 3000; stroke-dashoffset: 3000; transition: stroke-dashoffset 3.5s ease; }
+.vx-name.is-in text { stroke-dashoffset: 0; }
+
+/* ---------- phones: the papers stack, no scroll scatter ---------- */
+@media (max-width: 760px) {
+  .vx-stage { height: auto; padding: 30px 0 20px; }
+  .vx-sticky { position: relative; height: auto; }
+  .vx-desk { aspect-ratio: auto; height: 640px; }
+  .vx-desk > * { transform: rotate(var(--r, 0deg)) !important; }
+  .vx-folder { inset: 4% 0 2% 0; }
+  .vx-blue { left: 2%; top: 58%; width: 56%; height: 38%; font-size: 13px; }
+  .vx-sage { display: none; }
+  .vx-card { left: 6%; top: 8%; width: 74%; height: 56%; padding: 18px 16px 14px 34px; }
+  .vx-form dd { font-size: 20px; }
+  .vx-pol { right: 2%; top: 44%; width: 40%; }
+  .vx-scroll { display: none; }
+  .vx-spread { margin-top: 0; padding-top: 20px; }
+  .vx-cards { grid-template-columns: 1fr; gap: 26px; }
+  .vx-c--blue, .vx-c--sage { margin-top: 0; }
+  .vx-name { margin-top: -10px; }
+}
+@media (prefers-reduced-motion: reduce) { .vx-c { opacity: 1; translate: none; rotate: var(--r, 0deg); transition: none; } .vx-scroll, .vx-desk > * { animation: none; transition: none; } .vx-name text { stroke-dashoffset: 0; } }
+
+/* Founder's Canva pages on top of the archive */
+.vx-canva { position: relative; padding: 36px 0 40px; background: #84c2c2; text-align: center; }
+.vx-canva__banner { display: block; width: min(1000px, 94vw); height: auto; margin: 0 auto; border-radius: 14px; box-shadow: 0 0 0 5px #fff, 0 20px 40px rgba(20,60,70,.28); }
+.vx-envelope { width: min(420px, 78vw); margin: 34px auto 0; position: relative; rotate: -3deg; animation: vx-float 5s ease-in-out infinite; }
+.vx-envelope img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 0 0 5px #fff, 0 24px 40px rgba(20,60,70,.32); }
+.vx-envelope:hover { animation-play-state: paused; rotate: 0deg; scale: 1.03; transition: rotate .3s, scale .3s; }
+@keyframes vx-float { 50% { translate: 0 -10px; rotate: -1deg; } }
+@media (prefers-reduced-motion: reduce) { .vx-envelope { animation: none; } }
